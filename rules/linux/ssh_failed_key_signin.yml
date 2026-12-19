@@ -1,0 +1,37 @@
+name: ssh_failed_key_signin
+title: SSH sign-in failed or refused on a lab host
+id: dd6f385c-8e38-4946-9739-6efa04024478
+status: experimental
+description: >-
+  An SSH client gave up or was cut off before signing in: an unknown user, a
+  real user without an accepted key, or more keys offered than MaxAuthTries
+  (3) allows. Every lab host accepts keys only, so this is the failure they
+  log in place of "Failed password". OpenSSH 9.8 and later also refuse new
+  connections for a while from an address that keeps failing
+  (PerSourcePenalties) and log each refusal; those count too. One line per
+  connection.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/ssh-failed-key-signin.md
+  - https://man.openbsd.org/sshd_config#PerSourcePenalties
+author: RobertFMCode
+date: 2026-12-17
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Connection closed by authenticating user'
+    - 'Disconnected from authenticating user'
+    - 'Connection closed by invalid user'
+    - 'Disconnected from invalid user'
+    - 'Too many authentication failures'
+    - 'penalty: failed authentication'
+  condition: keywords
+falsepositives:
+  - You connecting with the wrong key or user name, or cancelling a key passphrase prompt
+level: low
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.lateral-movement
+  - attack.t1021.004

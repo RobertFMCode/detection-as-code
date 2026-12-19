@@ -1,0 +1,27 @@
+# Maps Sigma log sources to the labels Alloy gives the lab's streams in Loki,
+# so each query reads only the stream it needs instead of every log.
+name: Homelab Loki labels
+priority: 20
+transformations:
+  - id: linux_sshd_stream
+    type: set_custom_log_source
+    selection:
+      unit: ssh.service
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd
+# sshd lines carry the client's address only in the text ("... 192.0.2.20 port
+# 22" or "from [192.0.2.20]:22"), so a regexp parser right after the selector
+# turns it into src_ip for correlation rules to group on. The backend adds a
+# parser only for rules that test fields, hence a post-processing step; it
+# matches the start of the query, so it leaves the correlation's sum(...) alone.
+postprocessing:
+  - id: linux_sshd_source_address
+    type: replace
+    pattern: '\A\{unit=`ssh\.service`\}'
+    replacement: '{unit=`ssh.service`} | regexp `(?P<src_ip>\d+\.\d+\.\d+\.\d+)(?:\]:| port )`'
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd

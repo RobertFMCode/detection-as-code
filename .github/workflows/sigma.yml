@@ -1,0 +1,11 @@
+name: sigma
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx install sigma-cli
+      - run: sigma plugin install loki
+      - run: sigma check --fail-on-error --fail-on-issues rules/
+      - run: sigma convert -t loki -p pipelines/lab.yml rules/

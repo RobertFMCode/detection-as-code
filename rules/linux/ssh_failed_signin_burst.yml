@@ -1,0 +1,27 @@
+title: Burst of failed SSH sign-ins from one address
+id: 92847298-b02c-47e5-81f5-295e085f6f1e
+status: experimental
+description: >-
+  Five or more failed or refused SSH sign-ins from one address within 10
+  minutes (the ssh_failed_key_signin rule, counted per source address):
+  guessing user names, keys or passwords rather than one mistake.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/ssh-failed-signin-burst.md
+author: RobertFMCode
+date: 2026-12-17
+correlation:
+  type: event_count
+  rules:
+    - ssh_failed_key_signin
+  group-by:
+    - src_ip
+  timespan: 10m
+  generate: true
+  condition:
+    gte: 5
+falsepositives:
+  - A script or tool of yours retrying with the wrong key
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110
