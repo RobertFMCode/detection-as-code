@@ -1,0 +1,344 @@
+{
+  "round": "2026-12-20-round1",
+  "agent": "target01",
+  "art_commit": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "started": "2026-12-21T01:28:09.930Z",
+  "tests": [
+    {
+      "technique": "T1082",
+      "guid": "cccb070c-df86-4216-a5bc-9fb60c74e27c",
+      "name": "List OS information",
+      "art_name": "List OS Information",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:28:53.785Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:29:40.823Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1087.001",
+      "guid": "f8aab3dd-5990-4bf8-b8ab-2226c951696f",
+      "name": "Enumerate local accounts",
+      "art_name": "Enumerate all accounts (Local)",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:29:43.856Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:30:30.881Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1059.004",
+      "guid": "7e7ac3ed-f795-4fa5-b711-09d6fbe9b873",
+      "name": "Create and run a shell script",
+      "art_name": "Create and Execute Bash Shell Script",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:30:33.913Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:31:24.287Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1105",
+      "guid": "bdc373c5-e9cf-4563-8a7b-a9ba720a90f3",
+      "name": "Download a file and run it",
+      "art_name": "Linux Download File and Run",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:31:27.308Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:32:14.566Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1222.002",
+      "guid": "34ca1464-de9d-40c6-8c77-690adf36a135",
+      "name": "chmod a file",
+      "art_name": "chmod - Change file or folder mode (numeric mode)",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:32:17.632Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:33:04.656Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1003.008",
+      "guid": "3723ab77-c546-403c-8fb4-bb577033b235",
+      "name": "Read /etc/shadow",
+      "art_name": "Access /etc/shadow (Local)",
+      "wazuh_ids": [],
+      "root": true,
+      "start": "2026-12-21T01:33:07.688Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:33:54.729Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T20:33:10.346-0500",
+          "id": "5403",
+          "level": 4,
+          "description": "First time user executed sudo.",
+          "mitre": [
+            "T1548.003"
+          ],
+          "groups": [
+            "syslog",
+            "sudo"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1136.001",
+      "guid": "40d8eabd-e394-46f6-8785-b9bfa1d011d2",
+      "name": "Create a local account",
+      "art_name": "Create a user account on a Linux system",
+      "wazuh_ids": [],
+      "root": true,
+      "start": "2026-12-21T01:33:57.770Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:34:44.843Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T20:34:00.309-0500",
+          "id": "5902",
+          "level": 8,
+          "description": "New user added to the system.",
+          "mitre": [
+            "T1136"
+          ],
+          "groups": [
+            "syslog",
+            "adduser"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "5902",
+          8,
+          "New user added to the system."
+        ]
+      ]
+    },
+    {
+      "technique": "T1098.004",
+      "guid": "342cc723-127c-4d3a-8292-9c0c6b4ecadc",
+      "name": "Rewrite SSH authorized_keys",
+      "art_name": "Modify SSH Authorized Keys",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:34:47.930Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:35:34.964Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1053.003",
+      "guid": "078e69eb-d9fb-450e-b9d0-2e118217c846",
+      "name": "Cron job in /etc/cron.d",
+      "art_name": "Cron - Add script to /etc/cron.d folder",
+      "wazuh_ids": [],
+      "root": true,
+      "start": "2026-12-21T01:35:37.995Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:36:25.026Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1543.002",
+      "guid": "d9e4f24f-aa67-4c6e-bcbf-85622b697a7c",
+      "name": "Create a systemd service",
+      "art_name": "Create Systemd Service",
+      "wazuh_ids": [],
+      "root": true,
+      "start": "2026-12-21T01:36:28.067Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:37:16.032Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1548.003",
+      "guid": "a7b17659-dd5e-46f7-b7d1-e6792c91d0bc",
+      "name": "Unlimited sudo cache timeout",
+      "art_name": "Unlimited sudo cache timeout",
+      "wazuh_ids": [],
+      "root": true,
+      "start": "2026-12-21T01:37:19.807Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:38:06.869Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1070.003",
+      "guid": "a934276e-2be5-4a36-93fd-98adbb5bd4fc",
+      "name": "Delete bash history",
+      "art_name": "Clear Bash history (rm)",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:38:09.928Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:38:56.957Z",
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1070.004",
+      "guid": "562d737f-2fc6-4b09-8c2a-7f8ff0828480",
+      "name": "Delete a file",
+      "art_name": "Delete a single file - FreeBSD/Linux/macOS",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:39:00.029Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:39:47.048Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1018",
+      "guid": "96db2632-8417-4dbb-b8bb-a8b92ba391de",
+      "name": "Ping sweep of the lab bridge",
+      "art_name": "Remote System Discovery - sweep",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:39:50.078Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:41:44.734Z",
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1046",
+      "guid": "68e907da-2539-48f6-9fc9-257a78c05540",
+      "name": "Port scan the honeypot",
+      "art_name": "Port Scan",
+      "wazuh_ids": [],
+      "root": false,
+      "start": "2026-12-21T01:41:47.734Z",
+      "exit_code": 124,
+      "end": "2026-12-21T01:57:34.838Z",
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": [],
+      "output": "timed out after 900s"
+    },
+    {
+      "technique": "T1686",
+      "guid": "fe135572-edcd-49a2-afe6-1d39521c5a9a",
+      "name": "Turn off the host firewall",
+      "art_name": "Stop/Start UFW firewall",
+      "wazuh_ids": [
+        "T1562.004"
+      ],
+      "root": true,
+      "start": "2026-12-21T01:57:37.946Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:58:25.394Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1685.006",
+      "guid": "d304b2dc-90b4-4465-a650-16ddd503f7b5",
+      "name": "Overwrite the auth log",
+      "art_name": "Overwrite Linux Log",
+      "wazuh_ids": [
+        "T1070.002"
+      ],
+      "root": true,
+      "start": "2026-12-21T01:58:28.497Z",
+      "exit_code": 0,
+      "end": "2026-12-21T01:59:15.537Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1685",
+      "guid": "c3a377f9-1203-4454-aa35-9d391d34768f",
+      "name": "Stop the systemd journal",
+      "art_name": "Disable journal logging via systemctl utility",
+      "wazuh_ids": [
+        "T1562.001"
+      ],
+      "root": true,
+      "start": "2026-12-21T01:59:18.579Z",
+      "exit_code": 0,
+      "end": "2026-12-21T02:00:05.669Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T01:28:07.930Z",
+    "end": "2026-12-21T01:28:55.785Z"
+  },
+  "noise_rules": [
+    "5402",
+    "5501",
+    "5502",
+    "5715"
+  ]
+}

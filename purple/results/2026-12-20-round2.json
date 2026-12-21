@@ -1,0 +1,2557 @@
+{
+  "round": "2026-12-20-round2",
+  "agent": "target01",
+  "art_commit": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "started": "2026-12-21T03:14:42.556Z",
+  "tests": [
+    {
+      "technique": "T1082",
+      "guid": "cccb070c-df86-4216-a5bc-9fb60c74e27c",
+      "name": "List OS information",
+      "art_name": "List OS Information",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:15:26.572Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:16:13.608Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:15:30.018-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /etc/lsb-release ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:15:30.018-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/uname -a ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:15:30.024-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /etc/os-release ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:15:30.024-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /etc/issue ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:15:30.025-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/uptime  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:15:30.066-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /tmp/T1082.txt ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1087.001",
+      "guid": "f8aab3dd-5990-4bf8-b8ab-2226c951696f",
+      "name": "Enumerate local accounts",
+      "art_name": "Enumerate all accounts (Local)",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:16:16.643Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:17:03.682Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:16:20.019-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /etc/passwd ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:16:20.021-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /tmp/T1087.001.txt ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1059.004",
+      "guid": "7e7ac3ed-f795-4fa5-b711-09d6fbe9b873",
+      "name": "Create and run a shell script",
+      "art_name": "Create and Execute Bash Shell Script",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:17:06.717Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:17:56.848Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:17:10.023-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/dash -c ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:17:10.025-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/dash -c ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:17:10.027-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/chmod +x /tmp/art.sh",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:17:10.029-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/dash /tmp/art.sh ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:17:10.031-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 4",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1105",
+      "guid": "bdc373c5-e9cf-4563-8a7b-a9ba720a90f3",
+      "name": "Download a file and run it",
+      "art_name": "Linux Download File and Run",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:17:59.882Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:18:47.126Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:18:02.027-0500",
+          "agent": "target01",
+          "id": "100505",
+          "level": 5,
+          "description": "Download tool run: curl -sO https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1105/src/atomic.sh",
+          "mitre": [
+            "T1105"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:18:04.025-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/bash atomic.sh ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:18:04.025-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/chmod  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100505",
+          5,
+          "Download tool run: curl -sO https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1105/src/atomic.sh"
+        ]
+      ]
+    },
+    {
+      "technique": "T1222.002",
+      "guid": "34ca1464-de9d-40c6-8c77-690adf36a135",
+      "name": "chmod a file",
+      "art_name": "chmod - Change file or folder mode (numeric mode)",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:18:50.181Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:19:37.207Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:18:54.030-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/mkdir -p /tmp/T1222.002",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:18:54.037-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/chmod 755 /tmp/T1222.002",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1003.008",
+      "guid": "3723ab77-c546-403c-8fb4-bb577033b235",
+      "name": "Read /etc/shadow",
+      "art_name": "Access /etc/shadow (Local)",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:19:40.232Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:20:27.295Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:19:44.049-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/sudo cat /etc/shadow",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:19:44.060-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/cat /etc/shadow ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:19:44.068-0500",
+          "agent": "target01",
+          "id": "100510",
+          "level": 10,
+          "description": "Password hashes read by /usr/bin/cat",
+          "mitre": [
+            "T1003.008"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:19:44.068-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/cat /tmp/T1003.008.txt ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100510",
+          10,
+          "Password hashes read by /usr/bin/cat"
+        ]
+      ]
+    },
+    {
+      "technique": "T1136.001",
+      "guid": "40d8eabd-e394-46f6-8785-b9bfa1d011d2",
+      "name": "Create a local account",
+      "art_name": "Create a user account on a Linux system",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:20:30.342Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:21:17.426Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:20:34.044-0500",
+          "agent": "target01",
+          "id": "5902",
+          "level": 8,
+          "description": "New user added to the system.",
+          "mitre": [
+            "T1136"
+          ],
+          "groups": [
+            "syslog",
+            "adduser"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.065-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd -M -N",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.073-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.075-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.077-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.079-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.081-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:20:34.083-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/useradd  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "5902",
+          8,
+          "New user added to the system."
+        ]
+      ]
+    },
+    {
+      "technique": "T1098.004",
+      "guid": "342cc723-127c-4d3a-8292-9c0c6b4ecadc",
+      "name": "Rewrite SSH authorized_keys",
+      "art_name": "Modify SSH Authorized Keys",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:21:20.520Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:22:07.554Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:21:24.081-0500",
+          "agent": "target01",
+          "id": "100514",
+          "level": 8,
+          "description": "SSH keys changed by /usr/bin/bash: /home/admin/.ssh/authorized_keys",
+          "mitre": [
+            "T1098.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:21:24.081-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/cat /home/admin/.ssh/authorized_keys ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100514",
+          8,
+          "SSH keys changed by /usr/bin/bash: /home/admin/.ssh/authorized_keys"
+        ]
+      ]
+    },
+    {
+      "technique": "T1053.003",
+      "guid": "078e69eb-d9fb-450e-b9d0-2e118217c846",
+      "name": "Cron job in /etc/cron.d",
+      "art_name": "Cron - Add script to /etc/cron.d folder",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:22:10.582Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:22:57.618Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:22:14.063-0500",
+          "agent": "target01",
+          "id": "100512",
+          "level": 8,
+          "description": "Cron job written by /usr/bin/bash: /etc/cron.d/persistevil",
+          "mitre": [
+            "T1053.003"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100512",
+          8,
+          "Cron job written by /usr/bin/bash: /etc/cron.d/persistevil"
+        ]
+      ]
+    },
+    {
+      "technique": "T1543.002",
+      "guid": "d9e4f24f-aa67-4c6e-bcbf-85622b697a7c",
+      "name": "Create a systemd service",
+      "art_name": "Create Systemd Service",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:23:00.655Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:23:49.104Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:23:04.081-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.090-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.090-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.090-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.101-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.101-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.101-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.112-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.112-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.112-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.119-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.119-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.120-0500",
+          "agent": "target01",
+          "id": "100513",
+          "level": 8,
+          "description": "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service",
+          "mitre": [
+            "T1543.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.141-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl daemon-reload ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.219-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl enable art-systemd-service.service",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:04.286-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl start art-systemd-service.service",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100513",
+          8,
+          "systemd unit written by /usr/bin/bash: /etc/systemd/system/art-systemd-service.service"
+        ]
+      ]
+    },
+    {
+      "technique": "T1548.003",
+      "guid": "a7b17659-dd5e-46f7-b7d1-e6792c91d0bc",
+      "name": "Unlimited sudo cache timeout",
+      "art_name": "Unlimited sudo cache timeout",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:23:53.081Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:24:40.149Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:23:56.069-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/sudo sed -i",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:56.081-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/sed -i s/env_reset.*$/env_reset,timestamp_timeout=-1/",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:56.083-0500",
+          "agent": "target01",
+          "id": "100511",
+          "level": 10,
+          "description": "sudoers changed by /usr/bin/sed",
+          "mitre": [
+            "T1548.003"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:56.089-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/sudo visudo -c",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:23:56.102-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/visudo -c -f",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100511",
+          10,
+          "sudoers changed by /usr/bin/sed"
+        ]
+      ]
+    },
+    {
+      "technique": "T1070.003",
+      "guid": "a934276e-2be5-4a36-93fd-98adbb5bd4fc",
+      "name": "Delete bash history",
+      "art_name": "Clear Bash history (rm)",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:24:43.224Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:25:30.246Z",
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:24:46.104-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/rm /home/admin/.bash_history ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:24:46.104-0500",
+          "agent": "target01",
+          "id": "100516",
+          "level": 8,
+          "description": "Shell history deleted by /usr/bin/rm",
+          "mitre": [
+            "T1070.003"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100516",
+          8,
+          "Shell history deleted by /usr/bin/rm"
+        ]
+      ]
+    },
+    {
+      "technique": "T1070.004",
+      "guid": "562d737f-2fc6-4b09-8c2a-7f8ff0828480",
+      "name": "Delete a file",
+      "art_name": "Delete a single file - FreeBSD/Linux/macOS",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "start": "2026-12-21T03:25:33.321Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:26:20.350Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:25:36.072-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/mkdir -p /tmp/victim-files/",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:25:36.072-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/touch /tmp/victim-files/T1070.004-test.txt ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:25:36.120-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/rm -f /tmp/victim-files/T1070.004-test.txt",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1018",
+      "guid": "96db2632-8417-4dbb-b8bb-a8b92ba391de",
+      "name": "Ping sweep of the lab bridge",
+      "art_name": "Remote System Discovery - sweep",
+      "wazuh_ids": [],
+      "also_agents": [
+        "canary"
+      ],
+      "root": false,
+      "start": "2026-12-21T03:26:23.376Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:28:17.983Z",
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:26:26.069-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/seq 1 24",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:26.070-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:26.111-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:30.065-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:32.066-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:36.066-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:38.066-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:42.067-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:44.067-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:48.067-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:50.068-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:54.068-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:26:58.068-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:00.069-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:04.069-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:06.069-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:10.070-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:12.070-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:16.070-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:18.070-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:22.071-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:22.071-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:24.071-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:28.071-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:27:30.071-0500",
+          "agent": "target01",
+          "id": "100501",
+          "level": 3,
+          "description": "Command run: /usr/bin/ping -c 1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1046",
+      "guid": "0d5a2b03-3a26-45e4-96ae-89485b4d1f97",
+      "name": "Port scan the honeypot",
+      "art_name": "Port Scan using nmap (Port range)",
+      "wazuh_ids": [],
+      "also_agents": [
+        "canary"
+      ],
+      "root": true,
+      "start": "2026-12-21T03:28:28.386Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:29:26.615Z",
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:28:30.080-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.082-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/test -e /usr/share/dbus-1/system-services/org.freedesktop.PackageKit.service",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.084-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/test -S /var/run/dbus/system_bus_socket",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.086-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/gdbus call --system",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.090-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/echo  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.095-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dash /usr/lib/needrestart/apt-pinvoke -m",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.097-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dbus-send --system --dest=org.freedesktop.login1",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.099-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/rm -f /run/needrestart/unpacked",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.102-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl /usr/sbin/needrestart -m",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.104-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemd-detect-virt --vm --quiet",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.106-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemd-detect-virt --container --quiet",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.109-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.111-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.113-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.115-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/who -r ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.118-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl /usr/share/debconf/frontend /usr/sbin/needrestart",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.120-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.122-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.129-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.129-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/locale charmap ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.130-0500",
+          "agent": "target01",
+          "id": "100510",
+          "level": 10,
+          "description": "Password hashes read by /usr/bin/perl",
+          "mitre": [
+            "T1003.008"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.131-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl /usr/sbin/needrestart -m",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.133-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemd-detect-virt --vm --quiet",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.136-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemd-detect-virt --container --quiet",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.138-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.140-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.143-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.145-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/who -r ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.147-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.149-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.152-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.154-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl show --property=RefuseManualStop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.156-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.159-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.161-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.163-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl show --property=RefuseManualStop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.165-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.168-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.170-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.172-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl show --property=RefuseManualStop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.174-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.177-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.184-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.184-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl show --property=RefuseManualStop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.185-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.186-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.188-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/perl  ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.191-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/systemctl show --property=RefuseManualStop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.196-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/touch /var/lib/update-notifier/dpkg-run-stamp ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.198-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dash -e /usr/lib/update-notifier/update-motd-updates-available",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.200-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/apt-config shell StateDir",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.204-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.205-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/apt-config shell ListDir",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.213-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/apt-config shell DpkgStatus",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.213-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.213-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.215-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/apt-config shell EtcDir",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.217-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.219-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/apt-config shell SourceList",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.222-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.224-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/find /var/lib/apt/lists/ /etc/apt/sources.list",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.226-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dirname /var/lib/update-notifier/updates-available ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.228-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/mktemp -p /var/lib/update-notifier",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.232-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.234-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.236-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:30.238-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dpkg --print-foreign-architectures ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:32.079-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/mv /var/lib/update-notifier/tmp.0vETqQiEk2 /var/lib/update-notifier/updates-available",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:32.079-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/chmod +r /var/lib/update-notifier/updates-available",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:32.081-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/rm -f /var/lib/update-notifier/tmp.0vETqQiEk2",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:28:32.125-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/nmap -Pn -sV",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100510",
+          10,
+          "Password hashes read by /usr/bin/perl"
+        ]
+      ]
+    },
+    {
+      "technique": "T1686",
+      "guid": "fe135572-edcd-49a2-afe6-1d39521c5a9a",
+      "name": "Turn off the host firewall",
+      "art_name": "Stop/Start UFW firewall",
+      "wazuh_ids": [
+        "T1562.004"
+      ],
+      "also_agents": [],
+      "root": true,
+      "status": "prerequisite failed",
+      "start": "2026-12-21T03:29:31.863Z",
+      "end": "2026-12-21T03:29:31.863Z",
+      "alerts": [],
+      "verdict": "not run",
+      "detections": []
+    },
+    {
+      "technique": "T1685.006",
+      "guid": "d304b2dc-90b4-4465-a650-16ddd503f7b5",
+      "name": "Overwrite the auth log",
+      "art_name": "Overwrite Linux Log",
+      "wazuh_ids": [
+        "T1070.002"
+      ],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:29:29.864Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:30:16.899Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:29:32.098-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/grep -q inactive",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:29:32.104-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -V ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:29:32.104-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:29:32.158-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -V ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:29:32.166-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:29:32.183-0500",
+          "agent": "target01",
+          "id": "100515",
+          "level": 10,
+          "description": "Log file written by a signed-in user with /usr/bin/bash: /var/log/auth.log",
+          "mitre": [
+            "T1070.002"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100515",
+          10,
+          "Log file written by a signed-in user with /usr/bin/bash: /var/log/auth.log"
+        ]
+      ]
+    },
+    {
+      "technique": "T1685",
+      "guid": "c3a377f9-1203-4454-aa35-9d391d34768f",
+      "name": "Stop the systemd journal",
+      "art_name": "Disable journal logging via systemctl utility",
+      "wazuh_ids": [
+        "T1562.001"
+      ],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:30:19.944Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:31:07.028Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:30:22.101-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/sudo systemctl stop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:30:22.114-0500",
+          "agent": "target01",
+          "id": "100504",
+          "level": 10,
+          "description": "Logging or security service stopped: systemctl stop systemd-journald",
+          "mitre": [
+            "T1562.001"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100504",
+          10,
+          "Logging or security service stopped: systemctl stop systemd-journald"
+        ]
+      ]
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T03:14:40.556Z",
+    "end": "2026-12-21T03:15:28.571Z"
+  },
+  "noise_rules": [
+    "100500",
+    "100501",
+    "100510",
+    "5402",
+    "5501",
+    "5502",
+    "5715"
+  ]
+}
