@@ -1,0 +1,27 @@
+title: Console sign-in by an IAM user
+id: ccc6cbb8-70eb-40c8-8d3c-3e2ebcd29246
+status: experimental
+description: >-
+  A console sign-in, failed or not, by an IAM user rather than through IAM
+  Identity Center. The lab account has no IAM users, so this means one was
+  created and is being used.
+  Wazuh rule 100542 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    userIdentity.type: IAMUser
+  condition: selection
+falsepositives:
+  - None expected in the lab account
+level: medium
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1078.004

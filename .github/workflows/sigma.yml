@@ -8,7 +8,8 @@ jobs:
       - run: pipx install sigma-cli
       - run: sigma plugin install loki
       - run: sigma check --fail-on-error --fail-on-issues rules/
-      - run: sigma convert -t loki -p pipelines/lab.yml rules/
+      # CloudTrail goes to Wazuh, not Loki, so rules/cloud/ is checked but not converted.
+      - run: sigma convert -t loki -p pipelines/lab.yml rules/linux/
   coverage:
     runs-on: ubuntu-latest
     steps:

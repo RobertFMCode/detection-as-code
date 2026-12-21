@@ -1,0 +1,27 @@
+title: VPC flow logs or a CloudWatch log group deleted
+id: 7b8df76d-f32e-4433-b264-cb598311e9e7
+status: experimental
+description: >-
+  Flow logs, a CloudWatch Logs group or a log stream deleted: network and
+  service logs an investigation would need, gone.
+  Wazuh rule 100532 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DeleteFlowLogs
+      - DeleteLogGroup
+      - DeleteLogStream
+  condition: selection
+falsepositives:
+  - Tearing down a stack that created its own log group
+level: medium
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002

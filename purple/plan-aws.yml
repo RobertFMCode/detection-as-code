@@ -41,7 +41,7 @@ tests:
   # Credentials, exposure and data
   - { technique: T1555.006, stratus: aws.credential-access.secretsmanager-retrieve-secrets, name: Read Secrets Manager secrets }
   - { technique: T1555.006, stratus: aws.credential-access.ssm-retrieve-securestring-parameters, name: Read SSM SecureString parameters }
-  - { technique: T1562.007, stratus: aws.exfiltration.ec2-security-group-open-port-22-ingress, name: Open SSH to the internet in a security group }
+  - { technique: T1686.001, wazuh_ids: [T1562.007], stratus: aws.exfiltration.ec2-security-group-open-port-22-ingress, name: Open SSH to the internet in a security group }
   - { technique: T1537,     stratus: aws.exfiltration.s3-backdoor-bucket-policy, name: Grant an outside account a bucket }
   # The console sign-in comes from Stratus's own HTTP client, not the SDK's user agent.
   - { technique: T1078.004, stratus: aws.initial-access.console-login-without-mfa, name: Console sign-in without MFA, any_user_agent: true }

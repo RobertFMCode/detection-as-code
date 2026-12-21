@@ -2961,11 +2961,13 @@
       ]
     },
     {
-      "technique": "T1562.007",
+      "technique": "T1686.001",
       "guid": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
       "name": "Open SSH to the internet in a security group",
       "art_name": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
-      "wazuh_ids": [],
+      "wazuh_ids": [
+        "T1562.007"
+      ],
       "also_agents": [],
       "root": false,
       "any_user_agent": false,
@@ -3171,5 +3173,6 @@
     "end": "2026-12-21T05:07:19.332Z"
   },
   "stratus_left_behind": [],
-  "noise_rules": []
+  "noise_rules": [],
+  "note": "T1562.007 relabelled T1686.001 (Cloud Firewall) on 2026-12-21 to match the ATT&CK version the other tests use; Wazuh still tags it T1562.007, kept in wazuh_ids. Verdict unchanged."
 }
