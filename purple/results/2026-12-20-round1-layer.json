@@ -1,0 +1,143 @@
+{
+  "name": "Home lab purple-team round 2026-12-20-round1",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "domain": "enterprise-attack",
+  "description": "Atomic Red Team tests on a lab target, scored against Wazuh alerts.",
+  "techniques": [
+    {
+      "techniqueID": "T1003.008",
+      "score": 1,
+      "comment": "Read /etc/shadow",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1018",
+      "score": 0,
+      "comment": "Ping sweep of the lab bridge",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 0,
+      "comment": "Port scan the honeypot",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 0,
+      "comment": "Cron job in /etc/cron.d",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 0,
+      "comment": "Create and run a shell script",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 0,
+      "comment": "Delete bash history",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "score": 0,
+      "comment": "Delete a file",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 0,
+      "comment": "List OS information",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1087.001",
+      "score": 0,
+      "comment": "Enumerate local accounts",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.004",
+      "score": 0,
+      "comment": "Rewrite SSH authorized_keys",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 0,
+      "comment": "Download a file and run it",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 2,
+      "comment": "Create a local account",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1222.002",
+      "score": 0,
+      "comment": "chmod a file",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.002",
+      "score": 0,
+      "comment": "Create a systemd service",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.003",
+      "score": 0,
+      "comment": "Unlimited sudo cache timeout",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 0,
+      "comment": "Stop the systemd journal",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685.006",
+      "score": 0,
+      "comment": "Overwrite the auth log",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1686",
+      "score": 0,
+      "comment": "Turn off the host firewall",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#d9534f",
+      "#f0ad4e",
+      "#5cb85c"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "missed",
+      "color": "#d9534f"
+    },
+    {
+      "label": "logged only",
+      "color": "#f0ad4e"
+    },
+    {
+      "label": "detected",
+      "color": "#5cb85c"
+    }
+  ],
+  "hideDisabled": false
+}

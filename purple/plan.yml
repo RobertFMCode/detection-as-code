@@ -1,0 +1,60 @@
+# Purple-team round: which Atomic Red Team tests run on the lab's target VM, and how
+# Wazuh's alerts are scored against them. run.py reads this file.
+#
+# atomic_red_team.commit pins the test definitions, so a rerun runs the same commands.
+# Each test names its ATT&CK technique as Atomic Red Team files it (`technique`), plus any
+# older IDs Wazuh's rules still tag the same behaviour with (`wazuh_ids`): ATT&CK v18
+# renumbered parts of Impair Defenses (T1562.x became T1685 and T1686, for example).
+# `inputs` overrides a test's defaults, to keep it inside the lab bridge and fit Ubuntu.
+# `also_agents` counts alerts from other Wazuh agents too, for tests aimed at them.
+
+atomic_red_team:
+  repo: https://github.com/redcanaryco/atomic-red-team.git
+  commit: a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6   # 2026-11-06
+
+target:
+  ssh: admin@203.0.113.30     # target01 on the lab bridge; disposable, rebuilt from code
+  wazuh_agent: target01
+
+wazuh:
+  ssh: admin@198.51.100.62      # the indexer listens on localhost; reached through a tunnel
+  user: purple                  # read-only on wazuh-alerts-* (homelab-iac roles/wazuh_server)
+
+scoring:
+  settle_seconds: 45            # wait after each test before its window closes
+  detect_level: 7               # an alert at or above this level counts as a detection
+
+tests:
+  - { technique: T1082,     guid: cccb070c, name: List OS information }
+  - { technique: T1087.001, guid: f8aab3dd, name: Enumerate local accounts }
+  - { technique: T1059.004, guid: 7e7ac3ed, name: Create and run a shell script }
+  - { technique: T1105,     guid: bdc373c5, name: Download a file and run it,
+      inputs: { remote_url: "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1105/src/atomic.sh" } }
+  - { technique: T1222.002, guid: 34ca1464, name: chmod a file,
+      inputs: { file_or_folder: /tmp/T1222.002 },
+      setup: "mkdir -p /tmp/T1222.002", cleanup: "rm -rf /tmp/T1222.002" }
+  - { technique: T1003.008, guid: 3723ab77, name: Read /etc/shadow }
+  - { technique: T1136.001, guid: 40d8eabd, name: Create a local account }
+  - { technique: T1098.004, guid: 342cc723, name: Rewrite SSH authorized_keys }
+  - { technique: T1053.003, guid: 078e69eb, name: Cron job in /etc/cron.d }
+  - { technique: T1543.002, guid: d9e4f24f, name: Create a systemd service }
+  - { technique: T1548.003, guid: a7b17659, name: Unlimited sudo cache timeout,
+      cleanup: "sed -i 's/env_reset,timestamp_timeout=-1/env_reset/' /etc/sudoers && visudo -c -f /etc/sudoers" }
+  - { technique: T1070.003, guid: a934276e, name: Delete bash history,
+      setup: "echo 'ls /tmp' > ~/.bash_history" }
+  - { technique: T1070.004, guid: 562d737f, name: Delete a file }
+  - { technique: T1018,     guid: 96db2632, name: Ping sweep of the lab bridge,
+      inputs: { subnet: "10.10.10", start_host: 1, stop_host: 24 }, also_agents: [canary] }
+  # Round one used the bash /dev/tcp scan (68e907da); the honeypot drops closed ports, so
+  # it stalled on the first few. nmap's range scan finishes and probes the decoys too.
+  - { technique: T1046,     guid: 0d5a2b03, name: Port scan the honeypot,
+      inputs: { host: 203.0.113.20, port_range: 1-1024 }, also_agents: [canary], timeout: 900 }
+  # The test's own cleanup (ufw enable) waits for a y/n answer without a terminal, so it
+  # left target01's firewall off after round one.
+  - { technique: T1686,     guid: fe135572, name: Turn off the host firewall,
+      wazuh_ids: [T1562.004], cleanup: "ufw --force enable" }
+  - { technique: T1685.006, guid: d304b2dc, name: Overwrite the auth log,
+      wazuh_ids: [T1070.002], inputs: { log_path: /var/log/auth.log }, cleanup: "true" }
+  # Last, because it blinds the journal-based collection until its cleanup restarts it.
+  - { technique: T1685,     guid: c3a377f9, name: Stop the systemd journal,
+      wazuh_ids: [T1562.001] }

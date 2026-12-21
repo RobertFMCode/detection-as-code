@@ -1,0 +1,2419 @@
+{
+  "round": "2026-12-20-round2-retest",
+  "agent": "target01",
+  "art_commit": "a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6",
+  "started": "2026-12-21T03:47:03.015Z",
+  "tests": [
+    {
+      "technique": "T1046",
+      "guid": "0d5a2b03-3a26-45e4-96ae-89485b4d1f97",
+      "name": "Port scan the honeypot",
+      "art_name": "Port Scan using nmap (Port range)",
+      "wazuh_ids": [],
+      "also_agents": [
+        "canary"
+      ],
+      "root": true,
+      "start": "2026-12-21T03:47:47.085Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:48:44.894Z",
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:47:50.242-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/nmap -Pn -sV",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:47:50.608-0500",
+          "agent": "canary",
+          "id": "100522",
+          "level": 12,
+          "description": "Port scan of the honeypot from 203.0.113.30",
+          "mitre": [
+            "T1046"
+          ],
+          "groups": [
+            "lab",
+            "firewall",
+            "ufw"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100522",
+          12,
+          "Port scan of the honeypot from 203.0.113.30"
+        ]
+      ]
+    },
+    {
+      "technique": "T1686",
+      "guid": "fe135572-edcd-49a2-afe6-1d39521c5a9a",
+      "name": "Turn off the host firewall",
+      "art_name": "Stop/Start UFW firewall",
+      "wazuh_ids": [
+        "T1562.004"
+      ],
+      "also_agents": [],
+      "root": true,
+      "start": "2026-12-21T03:48:48.016Z",
+      "exit_code": 0,
+      "end": "2026-12-21T03:49:35.660Z",
+      "cleanup_exit": 0,
+      "status": "ran",
+      "alerts": [
+        {
+          "time": "2026-12-20T22:48:50.224-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/grep -q inactive",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.228-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -V ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.228-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.235-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw6-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.235-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw6-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.235-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.239-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw6-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.239-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L ufw-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.292-0500",
+          "agent": "target01",
+          "id": "100502",
+          "level": 10,
+          "description": "Host firewall turned off: ufw disable",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.292-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -V ",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.292-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/bin/dash /lib/ufw/ufw-init force-stop",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.514-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -L INPUT",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.514-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.514-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.514-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.514-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.515-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.516-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-reject-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-logging-deny",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-not-local",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-limit-accept",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-limit",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-skip-to-policy-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.517-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-logging-allow",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:50.518-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -F",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.203-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.203-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.205-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.207-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.209-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-skip-to-policy-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.211-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-reject-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.213-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.215-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.217-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.220-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.222-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.224-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.226-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-track-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.228-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-track-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.230-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-track-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.232-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-skip-to-policy-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.234-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-reject-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.236-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.238-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-after-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.240-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.242-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.244-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.247-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw-before-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.249-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.253-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.257-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.261-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.265-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.269-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.274-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.278-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.282-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.286-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.290-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.295-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.299-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.303-0500",
+          "agent": "target01",
+          "id": "100503",
+          "level": 10,
+          "description": "Firewall rules flushed: iptables -X",
+          "mitre": [
+            "T1562.004"
+          ],
+          "groups": [
+            "lab",
+            "audit"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.307-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P INPUT",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.311-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P OUTPUT",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.315-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P FORWARD",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.320-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-logging-deny",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.324-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-logging-allow",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.328-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-not-local",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.330-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.332-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-limit-accept",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.336-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-limit",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.340-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-skip-to-policy-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.345-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-reject-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.347-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.351-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.355-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.359-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.363-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.365-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-skip-to-policy-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.370-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-reject-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.372-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.376-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.378-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.380-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.382-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.386-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.388-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-track-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.391-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-track-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.395-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-track-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.397-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-skip-to-policy-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.401-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-reject-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.403-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.405-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-after-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.407-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.409-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.411-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.416-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -F ufw6-before-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.418-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-logging-deny",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.420-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-logging-allow",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.422-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-not-local",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.424-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.426-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-limit-accept",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.428-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-limit",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.430-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-skip-to-policy-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.432-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-reject-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.434-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.436-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.439-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.441-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.443-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.445-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-skip-to-policy-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.447-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-reject-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.449-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.451-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.453-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.455-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.457-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.459-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.461-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-track-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.463-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-track-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.466-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-track-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.468-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-skip-to-policy-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.472-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-reject-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.474-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.476-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-after-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.478-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.480-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.482-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.484-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -Z ufw6-before-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.486-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-logging-deny",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.491-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-logging-allow",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.495-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-not-local",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.497-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-logging-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.501-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-logging-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.505-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-logging-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.509-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-limit-accept",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.514-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-limit",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.518-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.522-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.526-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-user-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.530-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-skip-to-policy-input",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.534-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-skip-to-policy-output",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.539-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -X ufw6-skip-to-policy-forward",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.543-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P INPUT",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.547-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P OUTPUT",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        },
+        {
+          "time": "2026-12-20T22:48:52.551-0500",
+          "agent": "target01",
+          "id": "100500",
+          "level": 3,
+          "description": "Command run as root: /usr/sbin/xtables-nft-multi -P FORWARD",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "audit",
+            "audit_command"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100502",
+          10,
+          "Host firewall turned off: ufw disable"
+        ],
+        [
+          "100503",
+          10,
+          "Firewall rules flushed: iptables -F"
+        ],
+        [
+          "100503",
+          10,
+          "Firewall rules flushed: iptables -X"
+        ]
+      ]
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T03:47:01.015Z",
+    "end": "2026-12-21T03:47:49.050Z"
+  },
+  "noise_rules": [
+    "100500",
+    "100501",
+    "100510",
+    "5402",
+    "5501",
+    "5502",
+    "5715"
+  ]
+}

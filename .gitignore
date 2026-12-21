@@ -1,2 +1,4 @@
 *.pyc
 .venv/
+purple/.cache/
+__pycache__/
