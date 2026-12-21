@@ -1,0 +1,41 @@
+{
+  "name": "Home lab purple-team round 2026-12-21-aws-round2-retest",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "domain": "enterprise-attack",
+  "description": "Atomic Red Team tests on a lab target, scored against Wazuh alerts.",
+  "techniques": [
+    {
+      "techniqueID": "T1078.004",
+      "score": 2,
+      "comment": "Console sign-in without MFA",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#d9534f",
+      "#f0ad4e",
+      "#5cb85c"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "missed",
+      "color": "#d9534f"
+    },
+    {
+      "label": "logged only",
+      "color": "#f0ad4e"
+    },
+    {
+      "label": "detected",
+      "color": "#5cb85c"
+    }
+  ],
+  "hideDisabled": false
+}

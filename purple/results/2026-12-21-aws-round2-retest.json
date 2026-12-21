@@ -1,0 +1,62 @@
+{
+  "round": "2026-12-21-aws-round2-retest",
+  "kind": "aws",
+  "agent": "wazuh",
+  "art_commit": "",
+  "tool": "Stratus Red Team `v2.39.0`",
+  "ignore_identities": [
+    "lab-trail-reader"
+  ],
+  "started": "2026-12-21T06:39:39.590Z",
+  "tests": [
+    {
+      "technique": "T1078.004",
+      "guid": "aws.initial-access.console-login-without-mfa",
+      "name": "Console sign-in without MFA",
+      "art_name": "aws.initial-access.console-login-without-mfa",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": true,
+      "start": "2026-12-21T06:39:57.713Z",
+      "end": "2026-12-21T06:40:02.724Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:40:00Z",
+          "ua": "stratus-red-team_17d7e98a-21b1-4e46-871f-2303e04d2329",
+          "arn": "arn:aws:iam::111122223333:user/stratus-red-team-nmfalu-560de4f7",
+          "event": "ConsoleLogin",
+          "agent": "wazuh",
+          "id": "100543",
+          "level": 12,
+          "description": "IAM user stratus-red-team-nmfalu-560de4f7 signed in to the console without MFA",
+          "mitre": [
+            "T1078.004"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100543",
+          12,
+          "IAM user stratus-red-team-nmfalu-560de4f7 signed in to the console without MFA"
+        ]
+      ]
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T05:39:57.713Z",
+    "end": "2026-12-21T05:39:57.713Z"
+  },
+  "stratus_left_behind": [],
+  "noise_rules": []
+}

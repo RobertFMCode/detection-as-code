@@ -165,8 +165,9 @@ def run_step(target, t, settle, log):
 
 # --- Wazuh ----------------------------------------------------------------------------
 
-def search_alerts(cfg, password, agents, start, end):
-    """Every alert from these agents between start and end, through an SSH tunnel."""
+def search_alerts(cfg, password, agents, start, end, time_field="timestamp"):
+    """Every alert from these agents between start and end, through an SSH tunnel.
+    AWS rounds use the CloudTrail event time: alerts arrive up to ~25 minutes later."""
     tunnel = subprocess.Popen(["ssh", *SSH_OPTS, "-N", "-o", "ExitOnForwardFailure=yes",
                                "-L", f"127.0.0.1:{TUNNEL_PORT}:127.0.0.1:9200", cfg["ssh"]])
     try:
@@ -182,12 +183,12 @@ def search_alerts(cfg, password, agents, start, end):
         ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
         body = {
             "size": 10000,
-            "sort": [{"timestamp": "asc"}],
-            "_source": ["timestamp", "agent.name", "rule.id", "rule.level", "rule.description", "rule.mitre.id",
+            "sort": [{time_field: "asc"}],
+            "_source": ["timestamp", time_field, "data.aws.userAgent", "data.aws.userIdentity.arn", "data.aws.eventName", "agent.name", "rule.id", "rule.level", "rule.description", "rule.mitre.id",
                         "rule.groups"],
             "query": {"bool": {"filter": [
                 {"terms": {"agent.name": sorted(agents)}},
-                {"range": {"timestamp": {"gte": start, "lte": end}}},
+                {"range": {time_field: {"gte": start, "lte": end}}},
             ]}},
         }
         auth = base64.b64encode(f"{cfg['user']}:{password}".encode()).decode()
@@ -203,7 +204,12 @@ def search_alerts(cfg, password, agents, start, end):
     for h in hits:
         s = h["_source"]
         rule = s.get("rule", {})
-        out.append({"time": s["timestamp"], "agent": s.get("agent", {}).get("name"), "id": rule.get("id"), "level": rule.get("level", 0),
+        aws = s.get("data", {}).get("aws", {})
+        t = s
+        for k in time_field.split("."):
+            t = t.get(k, {}) if isinstance(t, dict) else {}
+        out.append({"time": t or s["timestamp"], "ua": aws.get("userAgent", ""),
+                    "arn": aws.get("userIdentity", {}).get("arn", ""), "event": aws.get("eventName", ""), "agent": s.get("agent", {}).get("name"), "id": rule.get("id"), "level": rule.get("level", 0),
                     "description": rule.get("description", ""),
                     "mitre": rule.get("mitre", {}).get("id", []), "groups": rule.get("groups", [])})
     return out
@@ -212,7 +218,8 @@ def search_alerts(cfg, password, agents, start, end):
 def parse_ts(s):
     s = s.replace("Z", "+0000")
     s = re.sub(r"([+-]\d\d):?(\d\d)$", r"\1\2", s)
-    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S.%f%z")
+    fmt = "%Y-%m-%dT%H:%M:%S.%f%z" if "." in s else "%Y-%m-%dT%H:%M:%S%z"
+    return dt.datetime.strptime(s, fmt)
 
 
 def related(ids, wanted):
@@ -222,6 +229,17 @@ def related(ids, wanted):
             if i == w or i.split(".")[0] == w or w.split(".")[0] == i:
                 return True
     return False
+
+
+def aws_attributed(result, test, alert):
+    """In AWS rounds, count only calls Stratus made (its user agent carries a run id), never
+    the SIEM's own trail reader. Tests whose events come from another client (a console
+    sign-in) set any_user_agent."""
+    if result.get("kind") != "aws":
+        return True
+    if any(x in alert.get("arn", "") for x in result.get("ignore_identities", [])):
+        return False
+    return test.get("any_user_agent") or "stratus-red-team" in alert.get("ua", "")
 
 
 def score(result, alerts, detect_level):
@@ -235,7 +253,7 @@ def score(result, alerts, detect_level):
         s, e = parse_ts(r["start"]), parse_ts(r["end"])
         agents = {result["agent"], *r.get("also_agents", [])}
         mine = [a for a in alerts if s <= parse_ts(a["time"]) <= e and a["agent"] in agents
-                and (a["id"], a["description"]) not in noise]
+                and (a["id"], a["description"]) not in noise and aws_attributed(result, r, a)]
         wanted = [r["technique"], *r["wazuh_ids"]]
         hits = [a for a in mine if a["level"] >= detect_level or related(a["mitre"], wanted)]
         r["alerts"] = mine
@@ -256,7 +274,7 @@ def write_reports(result, stem):
     tests = result["tests"]
     counts = {v: sum(t["verdict"] == v for t in tests) for v in ("detected", "logged only", "missed", "not run")}
     lines = [f"# Purple-team round {result['round']}", "",
-             f"Target `{result['agent']}`, Atomic Red Team `{result['art_commit'][:7]}`, "
+             f"Target `{result['agent']}`, {result.get('tool') or 'Atomic Red Team `' + result['art_commit'][:7] + '`'}, "
              f"{result['started'][:16].replace('T', ' ')} UTC.", "",
              f"**{counts['detected']} detected, {counts['logged only']} logged only, "
              f"{counts['missed']} missed** of {len(tests)} tests"
@@ -291,6 +309,88 @@ def write_reports(result, stem):
     return counts
 
 
+# --- AWS rounds (Stratus Red Team) ------------------------------------------------------
+
+def stratus(args, profile, timeout, region="us-east-1", keep=1500):
+    # Stratus doesn't read the region from an SSO profile, and the Terraform some techniques
+    # bundle can't read SSO profiles at all, so it gets the session's short-lived keys.
+    env = {k: v for k, v in os.environ.items() if k != "AWS_PROFILE"}
+    env["AWS_REGION"] = region
+    exp = subprocess.run(["aws", "configure", "export-credentials", "--profile", profile,
+                          "--format", "env-no-export"], capture_output=True, text=True)
+    if exp.returncode:
+        return exp.returncode, "could not export credentials from the SSO session: " + exp.stderr[-300:]
+    env.update(l.split("=", 1) for l in exp.stdout.splitlines() if "=" in l)
+    try:
+        p = subprocess.run(["stratus", *args], env=env, capture_output=True, text=True, timeout=timeout)
+        out = p.stdout + p.stderr
+        return p.returncode, out[-keep:] if keep else out
+    except subprocess.TimeoutExpired:
+        return 124, f"timed out after {timeout}s"
+
+
+def run_aws(plan, a, log):
+    """Warm up (Stratus builds the prerequisites with Terraform), detonate inside the
+    window, clean up after it. Windows are CloudTrail event times, so warm-up and cleanup
+    calls fall outside them."""
+    t, sc = plan["target"], plan["scoring"]
+    tests = [e for e in plan["tests"] if not a.only or e["technique"] in a.only]
+    if a.dry_run:
+        for e in tests:
+            print(f"## {e['technique']} {e['name']}: stratus warmup/detonate/cleanup {e['stratus']}")
+        return None, None
+    rc, out = subprocess.run(["aws", "sts", "get-caller-identity", "--profile", t["aws_profile"]],
+                             capture_output=True, text=True).returncode, ""
+    if rc:
+        sys.exit(f"no AWS session for profile {t['aws_profile']}: run aws sso login --profile {t['aws_profile']}")
+    # Stop at the first prerequisite failure: it usually means every test would fail the same way.
+    stem = a.round or now().strftime("%Y-%m-%d") + "-aws"
+    result = {"round": stem, "kind": "aws", "agent": t["wazuh_agent"], "art_commit": "",
+              "tool": f"Stratus Red Team `{plan.get('stratus_version', '?')}`",
+              "ignore_identities": t.get("ignore_identities", []), "started": iso(now()), "tests": []}
+    for e in tests:
+        rec = {"technique": e["technique"], "guid": e["stratus"], "name": e["name"], "art_name": e["stratus"],
+               "wazuh_ids": e.get("wazuh_ids", []), "also_agents": [], "root": False,
+               "any_user_agent": e.get("any_user_agent", False)}
+        log(f"{e['technique']} {e['name']} ({e['stratus']})")
+        rc, out = stratus(["warmup", e["stratus"]], t["aws_profile"], 1200)
+        if rc:
+            rec.update(status="prerequisite failed", start=iso(now()), end=iso(now()), output=out[-500:])
+            log(f"  warm-up failed: {out[-200:]}")
+            if not any(x.get("status") == "ran" for x in result["tests"]):
+                result["tests"].append(rec)
+                sys.exit("first warm-up failed; stopping before the rest fail the same way")
+        else:
+            rec["start"] = iso(now() - dt.timedelta(seconds=2))
+            rc, out = stratus(["detonate", e["stratus"]], t["aws_profile"], 900)
+            rec["end"] = iso(now() + dt.timedelta(seconds=2))
+            rec.update(status="ran", exit_code=rc)
+            if rc:
+                rec["output"] = out[-500:]
+            log(f"  detonate exit {rc}")
+        crc, cout = stratus(["cleanup", e["stratus"]], t["aws_profile"], 1200)
+        _, st = stratus(["status"], t["aws_profile"], 120, keep=0)   # lists every platform
+        line = next((l for l in st.splitlines() if f"| {e['stratus']} " in l), "")
+        rec["cleanup_exit"] = crc
+        rec["cleaned_up"] = "COLD" in line
+        if not rec["cleaned_up"]:
+            log(f"  CLEANUP FAILED, still {line.split('|')[-2].strip() if line else 'unknown'}: {cout[-300:]}")
+        result["tests"].append(rec)
+    # No no-op baseline: attribution is by Stratus's user agent instead. An empty window an
+    # hour before the first test keeps score() generic and opens the search range early.
+    before = iso(parse_ts(result["tests"][0]["start"]) - dt.timedelta(hours=1))
+    result["baseline"] = {"start": before, "end": before}
+    _, status = stratus(["status"], t["aws_profile"], 120, keep=0)
+    left = [l.split("|")[1].strip() for l in status.splitlines()
+            if l.startswith("| aws.") and "COLD" not in l]
+    result["stratus_left_behind"] = left
+    log("Stratus reports nothing left behind" if not left else f"STILL BUILT: {', '.join(left)}")
+    wait = sc.get("ingest_wait_seconds", 1500)
+    log(f"waiting {wait // 60} minutes for CloudTrail to reach the SIEM")
+    time.sleep(wait)
+    return result, stem
+
+
 # --- Main -----------------------------------------------------------------------------
 
 def main():
@@ -309,6 +409,10 @@ def main():
     if a.rescore:
         result = json.loads(Path(a.rescore).read_text())
         stem = Path(a.rescore).stem
+    elif plan.get("kind") == "aws":
+        result, stem = run_aws(plan, a, log)
+        if result is None:
+            return
     else:
         atomics = fetch_atomics(plan["atomic_red_team"]["repo"], plan["atomic_red_team"]["commit"])
         entries = [e for e in plan["tests"] if not a.only or e["technique"] in a.only]
@@ -348,7 +452,7 @@ def main():
     start = result["baseline"]["start"]
     end = iso(parse_ts(result["tests"][-1]["end"]) + dt.timedelta(seconds=5))
     agents = {agent, *(a for t in result["tests"] for a in t.get("also_agents", []))}
-    alerts = search_alerts(plan["wazuh"], pw, agents, start, end)
+    alerts = search_alerts(plan["wazuh"], pw, agents, start, end, sc.get("time_field", "timestamp"))
     score(result, alerts, sc["detect_level"])
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{stem}.json").write_text(json.dumps(result, indent=2, default=list) + "\n")

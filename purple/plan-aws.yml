@@ -1,0 +1,47 @@
+# Purple-team round in AWS: Stratus Red Team techniques against the lab's account, scored
+# against the Wazuh alerts CloudTrail produces. run.py --plan purple/plan-aws.yml
+#
+# Stratus builds each technique's prerequisites (warm-up), runs the attack (detonate) and
+# removes everything (cleanup). Only techniques without EC2 instances are used, so a round
+# costs cents. Its AWS calls carry a user agent with a run id, which is how alerts are
+# attributed to a test. technique ids follow Atomic Red Team's ATT&CK version, wazuh_ids
+# the older ones Wazuh tags (see plan.yml).
+
+kind: aws
+# Installed from DataDog's GitHub release after checking its SHA-256 against checksums.txt.
+stratus_version: v2.39.0
+
+target:
+  aws_profile: lab-admin        # SSO admin session: aws sso login --profile lab-admin
+  wazuh_agent: wazuh            # the manager ingests CloudTrail itself
+  ignore_identities: [lab-trail-reader]   # the SIEM's own role reading the trail
+
+wazuh:
+  ssh: admin@198.51.100.62
+  user: purple
+
+scoring:
+  time_field: data.aws.eventTime     # alerts arrive minutes after the event
+  ingest_wait_seconds: 1500          # CloudTrail delivery (up to ~15 min) plus the 10-min poll
+  detect_level: 7
+
+tests:
+  # Covering tracks in the logging itself (Stratus uses its own trail, not the lab's)
+  - { technique: T1685.002, wazuh_ids: [T1562.008], stratus: aws.defense-evasion.cloudtrail-stop, name: Stop a CloudTrail trail }
+  - { technique: T1685.002, wazuh_ids: [T1562.008], stratus: aws.defense-evasion.cloudtrail-delete, name: Delete a CloudTrail trail }
+  - { technique: T1685.002, wazuh_ids: [T1562.008], stratus: aws.defense-evasion.cloudtrail-event-selectors, name: Filter a trail's events away }
+  - { technique: T1685.002, wazuh_ids: [T1562.008], stratus: aws.defense-evasion.cloudtrail-lifecycle-rule, name: Expire a trail's logs after a day }
+  - { technique: T1685.002, wazuh_ids: [T1562.008], stratus: aws.defense-evasion.vpc-remove-flow-logs, name: Remove VPC flow logs }
+  # Persistence and privilege
+  - { technique: T1136.003, stratus: aws.persistence.iam-create-admin-user, name: Create an admin IAM user }
+  - { technique: T1098.001, stratus: aws.persistence.iam-create-user-login-profile, name: Give an IAM user a console password }
+  - { technique: T1098.001, stratus: aws.persistence.iam-backdoor-user, name: Add an access key to an IAM user }
+  - { technique: T1098.003, stratus: aws.persistence.iam-backdoor-role, name: Let an outside account assume a role }
+  - { technique: T1098,     stratus: aws.privilege-escalation.iam-update-user-login-profile, name: Change another user's console password }
+  # Credentials, exposure and data
+  - { technique: T1555.006, stratus: aws.credential-access.secretsmanager-retrieve-secrets, name: Read Secrets Manager secrets }
+  - { technique: T1555.006, stratus: aws.credential-access.ssm-retrieve-securestring-parameters, name: Read SSM SecureString parameters }
+  - { technique: T1562.007, stratus: aws.exfiltration.ec2-security-group-open-port-22-ingress, name: Open SSH to the internet in a security group }
+  - { technique: T1537,     stratus: aws.exfiltration.s3-backdoor-bucket-policy, name: Grant an outside account a bucket }
+  # The console sign-in comes from Stratus's own HTTP client, not the SDK's user agent.
+  - { technique: T1078.004, stratus: aws.initial-access.console-login-without-mfa, name: Console sign-in without MFA, any_user_agent: true }

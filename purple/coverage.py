@@ -8,6 +8,7 @@
 Two sources:
   - purple/results/*.json: every purple-team round. Each technique takes its verdict
     from the most recent round that ran it, so a retest of two tests updates two rows.
+    Several tests of one technique in a round count only as well as the weakest.
   - rules/**/*.yml: Sigma rules and their attack.tNNNN tags. A technique only a rule
     covers is "claimed": written and validated, but not proved by a purple-team test.
 
@@ -43,9 +44,15 @@ def purple_history():
     """technique -> [(round, verdict, test name)] in run order, skipping tests that didn't run."""
     hist = {}
     for _, stem, r in rounds():
+        # Several tests of one technique in a round: it counts only as well as its weakest.
+        per = {}
         for t in r["tests"]:
             if t.get("verdict") in RANK:
-                hist.setdefault(t["technique"], []).append((stem, t["verdict"], t["name"]))
+                per.setdefault(t["technique"], []).append(t)
+        for tid, ts in per.items():
+            worst = min(ts, key=lambda t: RANK[t["verdict"]])
+            name = worst["name"] if len(ts) == 1 else f"{len(ts)} tests, weakest: {worst['name']}"
+            hist.setdefault(tid, []).append((stem, worst["verdict"], name))
     return hist
 
 

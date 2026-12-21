@@ -1,0 +1,3175 @@
+{
+  "round": "2026-12-21-aws-round2",
+  "kind": "aws",
+  "agent": "wazuh",
+  "art_commit": "",
+  "tool": "Stratus Red Team `v2.39.0`",
+  "ignore_identities": [
+    "lab-trail-reader"
+  ],
+  "started": "2026-12-21T06:07:13.699Z",
+  "tests": [
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-stop",
+      "name": "Stop a CloudTrail trail",
+      "art_name": "aws.defense-evasion.cloudtrail-stop",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:07:19.332Z",
+      "end": "2026-12-21T06:07:24.159Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:07:20Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_2692abe3-32b5-4f2c-a249-576ef39f725c HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StartLogging",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com StartLogging",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:20Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_2692abe3-32b5-4f2c-a249-576ef39f725c HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateTrail",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com CreateTrail",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:22Z",
+          "ua": "stratus-red-team_12fff48d-8064-4e83-bdfe-6241e466edad",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StartLogging",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com StartLogging",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:22Z",
+          "ua": "stratus-red-team_6574aad5-0b99-4bee-bd59-b594be040259",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StopLogging",
+          "agent": "wazuh",
+          "id": "100531",
+          "level": 12,
+          "description": "CloudTrail logging changed: StopLogging by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100531",
+          12,
+          "CloudTrail logging changed: StopLogging by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ]
+      ]
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-delete",
+      "name": "Delete a CloudTrail trail",
+      "art_name": "aws.defense-evasion.cloudtrail-delete",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:07:34.235Z",
+      "end": "2026-12-21T06:07:39.015Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:07:35Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_095b6dba-8bd9-4b05-bf5c-e48c5be34439 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateTrail",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com CreateTrail",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:35Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_095b6dba-8bd9-4b05-bf5c-e48c5be34439 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StartLogging",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com StartLogging",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:36Z",
+          "ua": "stratus-red-team_8ee394b6-1424-4cab-b651-61ca184bf414",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteTrail",
+          "agent": "wazuh",
+          "id": "100531",
+          "level": 12,
+          "description": "CloudTrail logging changed: DeleteTrail by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100531",
+          12,
+          "CloudTrail logging changed: DeleteTrail by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ]
+      ]
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-event-selectors",
+      "name": "Filter a trail's events away",
+      "art_name": "aws.defense-evasion.cloudtrail-event-selectors",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:07:48.745Z",
+      "end": "2026-12-21T06:07:53.602Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:07:49Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_3483b294-a612-4830-943f-7ca1a27024f8 HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketPolicy",
+          "agent": "wazuh",
+          "id": "100539",
+          "level": 8,
+          "description": "Bucket policy changed on stratus-red-team-ctes-3483b294-bucket",
+          "mitre": [
+            "T1537"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:49Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_3483b294-a612-4830-943f-7ca1a27024f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateTrail",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com CreateTrail",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:49Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_3483b294-a612-4830-943f-7ca1a27024f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StartLogging",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com StartLogging",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:51Z",
+          "ua": "stratus-red-team_1baf2faa-fb77-4cbb-995c-78f14e326a53",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutEventSelectors",
+          "agent": "wazuh",
+          "id": "100531",
+          "level": 12,
+          "description": "CloudTrail logging changed: PutEventSelectors by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:07:52Z",
+          "ua": "stratus-red-team_f5192c31-e1e1-4814-9362-c8028f2740d7",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutEventSelectors",
+          "agent": "wazuh",
+          "id": "100531",
+          "level": 12,
+          "description": "CloudTrail logging changed: PutEventSelectors by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100531",
+          12,
+          "CloudTrail logging changed: PutEventSelectors by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ],
+        [
+          "100539",
+          8,
+          "Bucket policy changed on stratus-red-team-ctes-3483b294-bucket"
+        ]
+      ]
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-lifecycle-rule",
+      "name": "Expire a trail's logs after a day",
+      "art_name": "aws.defense-evasion.cloudtrail-lifecycle-rule",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:08:03.725Z",
+      "end": "2026-12-21T06:08:08.862Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:08:04Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_bb20bb98-4b6e-4ed6-bfbc-520da8923471 HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketPolicy",
+          "agent": "wazuh",
+          "id": "100539",
+          "level": 8,
+          "description": "Bucket policy changed on stratus-red-team-ctlr-bb20bb98-bucket",
+          "mitre": [
+            "T1537"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:04Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_bb20bb98-4b6e-4ed6-bfbc-520da8923471 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StartLogging",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com StartLogging",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:04Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_bb20bb98-4b6e-4ed6-bfbc-520da8923471 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateTrail",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: cloudtrail.amazonaws.com CreateTrail",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:06Z",
+          "ua": "[stratus-red-team_a3e71330-b194-497c-be08-6fd944d83168]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketLifecycle",
+          "agent": "wazuh",
+          "id": "100533",
+          "level": 8,
+          "description": "S3 lifecycle rule set on stratus-red-team-ctlr-bb20bb98-bucket: objects may expire",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:07Z",
+          "ua": "[stratus-red-team_403ca45f-b9f3-4abe-8008-7ad90e2bbe04]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteBucketLifecycle",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - DeleteBucketLifecycle.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100533",
+          8,
+          "S3 lifecycle rule set on stratus-red-team-ctlr-bb20bb98-bucket: objects may expire"
+        ],
+        [
+          "100539",
+          8,
+          "Bucket policy changed on stratus-red-team-ctlr-bb20bb98-bucket"
+        ]
+      ]
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.vpc-remove-flow-logs",
+      "name": "Remove VPC flow logs",
+      "art_name": "aws.defense-evasion.vpc-remove-flow-logs",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:08:20.208Z",
+      "end": "2026-12-21T06:08:25.350Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:08:21Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_8c53d19a-be1b-4697-84c1-4d4a63ac7649 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateFlowLogs",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ec2.amazonaws.com CreateFlowLogs",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:23Z",
+          "ua": "stratus-red-team_2c04e1bd-f68d-4cd5-a958-8d20458e00b4",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteFlowLogs",
+          "agent": "wazuh",
+          "id": "100532",
+          "level": 10,
+          "description": "AWS logging removed: DeleteFlowLogs by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1562.008"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100532",
+          10,
+          "AWS logging removed: DeleteFlowLogs by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ]
+      ]
+    },
+    {
+      "technique": "T1136.003",
+      "guid": "aws.persistence.iam-create-admin-user",
+      "name": "Create an admin IAM user",
+      "art_name": "aws.persistence.iam-create-admin-user",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:08:28.736Z",
+      "end": "2026-12-21T06:08:33.749Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:08:31Z",
+          "ua": "stratus-red-team_f3b87920-26c4-4251-a998-24df0f0743d7",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AttachUserPolicy",
+          "agent": "wazuh",
+          "id": "100535",
+          "level": 12,
+          "description": "AdministratorAccess attached by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user: AttachUserPolicy",
+          "mitre": [
+            "T1098"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:31Z",
+          "ua": "stratus-red-team_f3b87920-26c4-4251-a998-24df0f0743d7",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "100534",
+          "level": 8,
+          "description": "IAM user malicious-iam-user created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1136.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:31Z",
+          "ua": "stratus-red-team_f3b87920-26c4-4251-a998-24df0f0743d7",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateAccessKey",
+          "agent": "wazuh",
+          "id": "100536",
+          "level": 10,
+          "description": "IAM credentials added for malicious-iam-user: CreateAccessKey",
+          "mitre": [
+            "T1098.001"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:32Z",
+          "ua": "stratus-red-team_d749cdb6-8aa5-4894-bc3f-f67de8b4c3da",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteUser",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteUser.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:32Z",
+          "ua": "stratus-red-team_d749cdb6-8aa5-4894-bc3f-f67de8b4c3da",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DetachUserPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DetachUserPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:32Z",
+          "ua": "stratus-red-team_d749cdb6-8aa5-4894-bc3f-f67de8b4c3da",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100534",
+          8,
+          "IAM user malicious-iam-user created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ],
+        [
+          "100535",
+          12,
+          "AdministratorAccess attached by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user: AttachUserPolicy"
+        ],
+        [
+          "100536",
+          10,
+          "IAM credentials added for malicious-iam-user: CreateAccessKey"
+        ]
+      ]
+    },
+    {
+      "technique": "T1098.001",
+      "guid": "aws.persistence.iam-create-user-login-profile",
+      "name": "Give an IAM user a console password",
+      "art_name": "aws.persistence.iam-create-user-login-profile",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:08:36.986Z",
+      "end": "2026-12-21T06:08:42.088Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:08:38Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_a6d4580c-b9b4-41b6-8c99-46f06cf897d7 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "100534",
+          "level": 8,
+          "description": "IAM user stratus-red-team-login-profile-a6d4580c-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1136.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:39Z",
+          "ua": "stratus-red-team_f7fdf05d-1b9f-4e73-9335-da96dc5550cd",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateLoginProfile",
+          "agent": "wazuh",
+          "id": "100536",
+          "level": 10,
+          "description": "IAM credentials added for stratus-red-team-login-profile-a6d4580c-usr: CreateLoginProfile",
+          "mitre": [
+            "T1098.001"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:40Z",
+          "ua": "stratus-red-team_d1f89cdb-637e-478a-8b1c-738e4245b423",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteLoginProfile",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteLoginProfile.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100534",
+          8,
+          "IAM user stratus-red-team-login-profile-a6d4580c-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ],
+        [
+          "100536",
+          10,
+          "IAM credentials added for stratus-red-team-login-profile-a6d4580c-usr: CreateLoginProfile"
+        ]
+      ]
+    },
+    {
+      "technique": "T1098.001",
+      "guid": "aws.persistence.iam-backdoor-user",
+      "name": "Add an access key to an IAM user",
+      "art_name": "aws.persistence.iam-backdoor-user",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:08:49.842Z",
+      "end": "2026-12-21T06:08:54.594Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:08:50Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_9c25787d-1b9c-4fcf-8539-534f90ca8600 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "100534",
+          "level": 8,
+          "description": "IAM user stratus-red-team-backdoor-9c25787d-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1136.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:52Z",
+          "ua": "stratus-red-team_998d321b-c3c8-4772-811b-5d61a896b99c",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateAccessKey",
+          "agent": "wazuh",
+          "id": "100536",
+          "level": 10,
+          "description": "IAM credentials added for stratus-red-team-backdoor-9c25787d-usr: CreateAccessKey",
+          "mitre": [
+            "T1098.001"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:08:53Z",
+          "ua": "stratus-red-team_c477b3ed-f1f3-441e-8ce8-71bb58215310",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100534",
+          8,
+          "IAM user stratus-red-team-backdoor-9c25787d-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ],
+        [
+          "100536",
+          10,
+          "IAM credentials added for stratus-red-team-backdoor-9c25787d-usr: CreateAccessKey"
+        ]
+      ]
+    },
+    {
+      "technique": "T1098.003",
+      "guid": "aws.persistence.iam-backdoor-role",
+      "name": "Let an outside account assume a role",
+      "art_name": "aws.persistence.iam-backdoor-role",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:09:02.619Z",
+      "end": "2026-12-21T06:09:07.406Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:09:03Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_5316a189-d229-4368-8727-4ecf79ccb516 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AttachRolePolicy",
+          "agent": "wazuh",
+          "id": "100535",
+          "level": 12,
+          "description": "AdministratorAccess attached by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user: AttachRolePolicy",
+          "mitre": [
+            "T1098"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:03Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_5316a189-d229-4368-8727-4ecf79ccb516 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateRole",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateRole.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:05Z",
+          "ua": "stratus-red-team_78a3a529-1b23-4525-b9c8-6f403688c4f4",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateAssumeRolePolicy",
+          "agent": "wazuh",
+          "id": "100537",
+          "level": 10,
+          "description": "Role trust policy changed: stratus-red-team-backdoor-r-5316a189-role",
+          "mitre": [
+            "T1098.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:06Z",
+          "ua": "stratus-red-team_ac7bc87e-84bd-4f7f-aa29-cb6087048a48",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateAssumeRolePolicy",
+          "agent": "wazuh",
+          "id": "100537",
+          "level": 10,
+          "description": "Role trust policy changed: stratus-red-team-backdoor-r-5316a189-role",
+          "mitre": [
+            "T1098.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100535",
+          12,
+          "AdministratorAccess attached by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user: AttachRolePolicy"
+        ],
+        [
+          "100537",
+          10,
+          "Role trust policy changed: stratus-red-team-backdoor-r-5316a189-role"
+        ]
+      ]
+    },
+    {
+      "technique": "T1098",
+      "guid": "aws.privilege-escalation.iam-update-user-login-profile",
+      "name": "Change another user's console password",
+      "art_name": "aws.privilege-escalation.iam-update-user-login-profile",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:09:15.760Z",
+      "end": "2026-12-21T06:09:20.910Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:09:16Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_40af5f2d-59d8-4131-abd5-5acb5b97952d HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "100534",
+          "level": 8,
+          "description": "IAM user stratus-red-team-chg-pwd-40af5f2d-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [
+            "T1136.003"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:16Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_40af5f2d-59d8-4131-abd5-5acb5b97952d HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateLoginProfile",
+          "agent": "wazuh",
+          "id": "100536",
+          "level": 10,
+          "description": "IAM credentials added for stratus-red-team-chg-pwd-40af5f2d-usr: CreateLoginProfile",
+          "mitre": [
+            "T1098.001"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:18Z",
+          "ua": "stratus-red-team_0de2c349-5584-489a-a873-78bed200585a",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateLoginProfile",
+          "agent": "wazuh",
+          "id": "100536",
+          "level": 10,
+          "description": "IAM credentials added for stratus-red-team-chg-pwd-40af5f2d-usr: UpdateLoginProfile",
+          "mitre": [
+            "T1098.001"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100534",
+          8,
+          "IAM user stratus-red-team-chg-pwd-40af5f2d-usr created by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ],
+        [
+          "100536",
+          10,
+          "IAM credentials added for stratus-red-team-chg-pwd-40af5f2d-usr: CreateLoginProfile"
+        ],
+        [
+          "100536",
+          10,
+          "IAM credentials added for stratus-red-team-chg-pwd-40af5f2d-usr: UpdateLoginProfile"
+        ]
+      ]
+    },
+    {
+      "technique": "T1555.006",
+      "guid": "aws.credential-access.secretsmanager-retrieve-secrets",
+      "name": "Read Secrets Manager secrets",
+      "art_name": "aws.credential-access.secretsmanager-retrieve-secrets",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:09:29.478Z",
+      "end": "2026-12-21T06:09:34.920Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutSecretValue",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com PutSecretValue",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateSecret",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: secretsmanager.amazonaws.com CreateSecret",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:30Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4da123fc-a6c9-434c-a592-6f747418c8f8 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:32Z",
+          "ua": "stratus-red-team_bb5a5b96-1a7c-49c0-b592-1f06d5960813",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetSecretValue",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetSecretValue by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100541",
+          10,
+          "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ]
+      ]
+    },
+    {
+      "technique": "T1555.006",
+      "guid": "aws.credential-access.ssm-retrieve-securestring-parameters",
+      "name": "Read SSM SecureString parameters",
+      "art_name": "aws.credential-access.ssm-retrieve-securestring-parameters",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:09:44.623Z",
+      "end": "2026-12-21T06:09:50.145Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameter",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameter by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:45Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_dac1161b-d5df-4ed6-9ba5-154e6bfb2ce6 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutParameter",
+          "agent": "wazuh",
+          "id": "100530",
+          "level": 3,
+          "description": "AWS change: ssm.amazonaws.com PutParameter",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:47Z",
+          "ua": "stratus-red-team_f7380b5b-fce9-431f-b87a-b681b304fe57",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameters",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameters by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:47Z",
+          "ua": "stratus-red-team_f7380b5b-fce9-431f-b87a-b681b304fe57",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameters",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameters by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:47Z",
+          "ua": "stratus-red-team_f7380b5b-fce9-431f-b87a-b681b304fe57",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameters",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameters by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:48Z",
+          "ua": "stratus-red-team_f7380b5b-fce9-431f-b87a-b681b304fe57",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameters",
+          "agent": "wazuh",
+          "id": "100540",
+          "level": 3,
+          "description": "Secret read: GetParameters by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:09:48Z",
+          "ua": "stratus-red-team_f7380b5b-fce9-431f-b87a-b681b304fe57",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "GetParameters",
+          "agent": "wazuh",
+          "id": "100541",
+          "level": 10,
+          "description": "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "mitre": [],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100541",
+          10,
+          "Burst of secret reads by arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user"
+        ]
+      ]
+    },
+    {
+      "technique": "T1562.007",
+      "guid": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
+      "name": "Open SSH to the internet in a security group",
+      "art_name": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:10:03.901Z",
+      "end": "2026-12-21T06:10:09.080Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:10:04Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_af737755-ed2e-4b5b-9ac1-bdf0b854c9d7 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "100538",
+          "level": 10,
+          "description": "Security group sg-08a85549cc676b0fd opened to the internet",
+          "mitre": [
+            "T1562.007"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:10:04Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_af737755-ed2e-4b5b-9ac1-bdf0b854c9d7 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupEgress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - AuthorizeSecurityGroupEgress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:10:06Z",
+          "ua": "stratus-red-team_b04cb814-da08-4395-a6b6-86c3447774ba",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "100538",
+          "level": 10,
+          "description": "Security group sg-08a85549cc676b0fd opened to the internet",
+          "mitre": [
+            "T1562.007"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:10:08Z",
+          "ua": "stratus-red-team_dbd12f65-6207-498d-b9a9-1d08f398b865",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "RevokeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - RevokeSecurityGroupIngress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100538",
+          10,
+          "Security group sg-08a85549cc676b0fd opened to the internet"
+        ]
+      ]
+    },
+    {
+      "technique": "T1537",
+      "guid": "aws.exfiltration.s3-backdoor-bucket-policy",
+      "name": "Grant an outside account a bucket",
+      "art_name": "aws.exfiltration.s3-backdoor-bucket-policy",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T06:10:20.567Z",
+      "end": "2026-12-21T06:10:25.670Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:10:21Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_a051dcee-3f41-4924-97ad-ee8004a39c6a HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketTagging",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - PutBucketTagging.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:10:23Z",
+          "ua": "[stratus-red-team_c3ef2be1-021a-40b3-bcb2-8ba9b66eaef8]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketPolicy",
+          "agent": "wazuh",
+          "id": "100539",
+          "level": 8,
+          "description": "Bucket policy changed on stratus-red-team-bdbp-a051dcee",
+          "mitre": [
+            "T1537"
+          ],
+          "groups": [
+            "lab",
+            "aws"
+          ]
+        },
+        {
+          "time": "2026-12-21T06:10:24Z",
+          "ua": "[stratus-red-team_e071f132-c2b2-4c24-9a01-92dfcbdc0a1a]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteBucketPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - DeleteBucketPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "detected",
+      "detections": [
+        [
+          "100539",
+          8,
+          "Bucket policy changed on stratus-red-team-bdbp-a051dcee"
+        ]
+      ]
+    },
+    {
+      "technique": "T1078.004",
+      "guid": "aws.initial-access.console-login-without-mfa",
+      "name": "Console sign-in without MFA",
+      "art_name": "aws.initial-access.console-login-without-mfa",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": true,
+      "start": "2026-12-21T06:10:43.042Z",
+      "end": "2026-12-21T06:10:48.403Z",
+      "status": "ran",
+      "exit_code": 1,
+      "output": "/12/21 01:10:45 Checking your authentication against AWS\n2026/12/21 01:10:45 Not warming up - aws.initial-access.console-login-without-mfa is already warm. Use --force to force\n2026/12/21 01:10:45 Performing a console login for user stratus-red-team-nmfalu-148b66d2 in account 111122223333\n2026/12/21 01:10:46 Error while detonating attack technique aws.initial-access.console-login-without-mfa: unable to authenticate to the AWS Console (received a 'FAIL' response from the authentication endpoint)\n",
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T06:10:46Z",
+          "ua": "stratus-red-team_3c819bb0-0bd2-444f-90b9-af9d63e1b95b",
+          "arn": "",
+          "event": "ConsoleLogin",
+          "agent": "wazuh",
+          "id": "80254",
+          "level": 5,
+          "description": "AWS Cloudtrail: signin.amazonaws.com - ConsoleLogin - User login failed.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "authentication_failed",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T05:07:19.332Z",
+    "end": "2026-12-21T05:07:19.332Z"
+  },
+  "stratus_left_behind": [],
+  "noise_rules": []
+}

@@ -1,0 +1,788 @@
+{
+  "round": "2026-12-21-aws-round1",
+  "kind": "aws",
+  "agent": "wazuh",
+  "art_commit": "",
+  "tool": "Stratus Red Team `v2.39.0`",
+  "ignore_identities": [
+    "lab-trail-reader"
+  ],
+  "started": "2026-12-21T05:32:22.571Z",
+  "tests": [
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-stop",
+      "name": "Stop a CloudTrail trail",
+      "art_name": "aws.defense-evasion.cloudtrail-stop",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:32:34.411Z",
+      "end": "2026-12-21T05:32:39.732Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:32:37Z",
+          "ua": "stratus-red-team_26ae715a-63d5-409b-adb4-c20a8cabf37c",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "StopLogging",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: cloudtrail.amazonaws.com - StopLogging.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-delete",
+      "name": "Delete a CloudTrail trail",
+      "art_name": "aws.defense-evasion.cloudtrail-delete",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:32:52.435Z",
+      "end": "2026-12-21T05:32:57.784Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-event-selectors",
+      "name": "Filter a trail's events away",
+      "art_name": "aws.defense-evasion.cloudtrail-event-selectors",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:33:09.325Z",
+      "end": "2026-12-21T05:33:14.485Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.cloudtrail-lifecycle-rule",
+      "name": "Expire a trail's logs after a day",
+      "art_name": "aws.defense-evasion.cloudtrail-lifecycle-rule",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:33:26.731Z",
+      "end": "2026-12-21T05:33:32.278Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:33:27Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_7b842613-9fb5-4f77-b602-837de7bc9389 HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - PutBucketPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:30Z",
+          "ua": "[stratus-red-team_80e400c1-a616-4704-8f53-b2424f2d02b5]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteBucketLifecycle",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - DeleteBucketLifecycle.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:30Z",
+          "ua": "[stratus-red-team_d7657441-e930-49f4-ab9a-af91ad5e5989]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketLifecycle",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - PutBucketLifecycle.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1685.002",
+      "guid": "aws.defense-evasion.vpc-remove-flow-logs",
+      "name": "Remove VPC flow logs",
+      "art_name": "aws.defense-evasion.vpc-remove-flow-logs",
+      "wazuh_ids": [
+        "T1562.008"
+      ],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:33:44.386Z",
+      "end": "2026-12-21T05:33:49.871Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1136.003",
+      "guid": "aws.persistence.iam-create-admin-user",
+      "name": "Create an admin IAM user",
+      "art_name": "aws.persistence.iam-create-admin-user",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:33:53.833Z",
+      "end": "2026-12-21T05:33:59.288Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:33:57Z",
+          "ua": "stratus-red-team_47b41343-64ca-43fe-bf59-ec67e6865017",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:57Z",
+          "ua": "stratus-red-team_04a0c1cc-dbc7-423e-8070-75886049ab75",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AttachUserPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - AttachUserPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:57Z",
+          "ua": "stratus-red-team_04a0c1cc-dbc7-423e-8070-75886049ab75",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateUser.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:57Z",
+          "ua": "stratus-red-team_04a0c1cc-dbc7-423e-8070-75886049ab75",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:58Z",
+          "ua": "stratus-red-team_47b41343-64ca-43fe-bf59-ec67e6865017",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteUser",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteUser.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:33:58Z",
+          "ua": "stratus-red-team_47b41343-64ca-43fe-bf59-ec67e6865017",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DetachUserPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DetachUserPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1098.001",
+      "guid": "aws.persistence.iam-create-user-login-profile",
+      "name": "Give an IAM user a console password",
+      "art_name": "aws.persistence.iam-create-user-login-profile",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:34:02.759Z",
+      "end": "2026-12-21T05:34:08.878Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:34:03Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_ef523588-8078-4908-aab1-ef91e9c59f03 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateUser.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:06Z",
+          "ua": "stratus-red-team_f6fe751d-2a90-4fc3-b765-0bb272991df6",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateLoginProfile",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateLoginProfile.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:07Z",
+          "ua": "stratus-red-team_052b64b2-b21b-45cd-b02e-0228a0780b04",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteLoginProfile",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteLoginProfile.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1098.001",
+      "guid": "aws.persistence.iam-backdoor-user",
+      "name": "Add an access key to an IAM user",
+      "art_name": "aws.persistence.iam-backdoor-user",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:34:18.021Z",
+      "end": "2026-12-21T05:34:23.094Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:34:19Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_89b618f9-2ba4-4153-b899-1445719318cf HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateUser",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateUser.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:21Z",
+          "ua": "stratus-red-team_b0aa6914-b038-4ff3-80a0-6e479a16fc7e",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:21Z",
+          "ua": "stratus-red-team_6d908ec2-7424-4860-972a-be64ff324a46",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteAccessKey",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - DeleteAccessKey.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1098.003",
+      "guid": "aws.persistence.iam-backdoor-role",
+      "name": "Let an outside account assume a role",
+      "art_name": "aws.persistence.iam-backdoor-role",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:34:38.045Z",
+      "end": "2026-12-21T05:34:43.147Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:34:39Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_436bbdd6-48c5-4426-91a8-f70b0bb2f6c9 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AttachRolePolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - AttachRolePolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:41Z",
+          "ua": "stratus-red-team_fd5f1037-de10-4696-8a63-f21225f4f36f",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateAssumeRolePolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - UpdateAssumeRolePolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:41Z",
+          "ua": "stratus-red-team_5d3c6e58-7201-4711-acbb-805ac57ffe4e",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateAssumeRolePolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - UpdateAssumeRolePolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1098",
+      "guid": "aws.privilege-escalation.iam-update-user-login-profile",
+      "name": "Change another user's console password",
+      "art_name": "aws.privilege-escalation.iam-update-user-login-profile",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:34:53.028Z",
+      "end": "2026-12-21T05:34:59.057Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:34:54Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_99cf4ef0-96bf-4432-8b36-72cd46e19b49 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateLoginProfile",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - CreateLoginProfile.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:34:56Z",
+          "ua": "stratus-red-team_b450fdac-3f30-4f39-b89b-cf6e8f318844",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "UpdateLoginProfile",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: iam.amazonaws.com - UpdateLoginProfile.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1555.006",
+      "guid": "aws.credential-access.secretsmanager-retrieve-secrets",
+      "name": "Read Secrets Manager secrets",
+      "art_name": "aws.credential-access.secretsmanager-retrieve-secrets",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:35:10.140Z",
+      "end": "2026-12-21T05:35:16.006Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1555.006",
+      "guid": "aws.credential-access.ssm-retrieve-securestring-parameters",
+      "name": "Read SSM SecureString parameters",
+      "art_name": "aws.credential-access.ssm-retrieve-securestring-parameters",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:35:27.404Z",
+      "end": "2026-12-21T05:35:33.258Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "missed",
+      "detections": []
+    },
+    {
+      "technique": "T1562.007",
+      "guid": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
+      "name": "Open SSH to the internet in a security group",
+      "art_name": "aws.exfiltration.ec2-security-group-open-port-22-ingress",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:35:47.785Z",
+      "end": "2026-12-21T05:35:53.362Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:35:48Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_b2d41add-54e2-4b60-88f4-4f1459f8fa10 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - AuthorizeSecurityGroupIngress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:35:48Z",
+          "ua": "APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_b2d41add-54e2-4b60-88f4-4f1459f8fa10 HashiCorp-terraform-exec/0.26.0",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupEgress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - AuthorizeSecurityGroupEgress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:35:51Z",
+          "ua": "stratus-red-team_71b4c131-b708-49cd-bad3-b7ce99857b6a",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "AuthorizeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - AuthorizeSecurityGroupIngress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:35:52Z",
+          "ua": "stratus-red-team_2f49fe2f-4562-446b-a4f4-47323ec8478f",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "RevokeSecurityGroupIngress",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: ec2.amazonaws.com - RevokeSecurityGroupIngress.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1537",
+      "guid": "aws.exfiltration.s3-backdoor-bucket-policy",
+      "name": "Grant an outside account a bucket",
+      "art_name": "aws.exfiltration.s3-backdoor-bucket-policy",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": false,
+      "start": "2026-12-21T05:36:05.744Z",
+      "end": "2026-12-21T05:36:11.187Z",
+      "status": "ran",
+      "exit_code": 0,
+      "cleanup_exit": 0,
+      "cleaned_up": true,
+      "alerts": [
+        {
+          "time": "2026-12-21T05:36:06Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4302dba3-09cf-437a-91ba-5295d775fa25 HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "CreateBucket",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - CreateBucket.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:36:06Z",
+          "ua": "[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; linux; amd64) stratus-red-team_4302dba3-09cf-437a-91ba-5295d775fa25 HashiCorp-terraform-exec/0.26.0]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketTagging",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - PutBucketTagging.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:36:09Z",
+          "ua": "[stratus-red-team_3e5154a5-5dd7-4fd5-942f-898eca79764b]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "DeleteBucketPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - DeleteBucketPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        },
+        {
+          "time": "2026-12-21T05:36:09Z",
+          "ua": "[stratus-red-team_86072f60-2a5d-49b6-8ca4-766e563976b4]",
+          "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0123456789abcdef/lab-user",
+          "event": "PutBucketPolicy",
+          "agent": "wazuh",
+          "id": "80202",
+          "level": 3,
+          "description": "AWS Cloudtrail: s3.amazonaws.com - PutBucketPolicy.",
+          "mitre": [],
+          "groups": [
+            "amazon",
+            "aws",
+            "aws_cloudtrail"
+          ]
+        }
+      ],
+      "verdict": "logged only",
+      "detections": []
+    },
+    {
+      "technique": "T1078.004",
+      "guid": "aws.initial-access.console-login-without-mfa",
+      "name": "Console sign-in without MFA",
+      "art_name": "aws.initial-access.console-login-without-mfa",
+      "wazuh_ids": [],
+      "also_agents": [],
+      "root": false,
+      "any_user_agent": true,
+      "status": "prerequisite failed",
+      "start": "2026-12-21T05:36:26.063Z",
+      "end": "2026-12-21T05:36:26.063Z",
+      "output": "36:24 Error during warm up. Cleaning up technique prerequisites with terraform destroy\n2026/12/21 00:36:26 unable to run terraform apply on prerequisite: unable to apply Terraform: exit status 1\n\nError: error configuring Terraform AWS Provider: loading configuration: profile \"lab-admin\" is configured to use SSO but is missing required configuration: sso_region, sso_start_url\n\n  with provider[\"registry.terraform.io/hashicorp/aws\"],\n  on main.tf line 9, in provider \"aws\":\n   9: provider \"aws\" {\n\n\n",
+      "cleanup_exit": 1,
+      "cleaned_up": true,
+      "alerts": [],
+      "verdict": "not run",
+      "detections": []
+    }
+  ],
+  "baseline": {
+    "start": "2026-12-21T04:32:34.411Z",
+    "end": "2026-12-21T04:32:34.411Z"
+  },
+  "noise_rules": [],
+  "stratus_left_behind": [],
+  "note": "Cleanup flags corrected after the run: the runner truncated stratus status output; a full status check showed all 46 AWS techniques COLD."
+}
