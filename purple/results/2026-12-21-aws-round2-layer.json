@@ -1,0 +1,89 @@
+{
+  "name": "Home lab purple-team round 2026-12-21-aws-round2",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "domain": "enterprise-attack",
+  "description": "Atomic Red Team tests on a lab target, scored against Wazuh alerts.",
+  "techniques": [
+    {
+      "techniqueID": "T1078.004",
+      "score": 1,
+      "comment": "Console sign-in without MFA",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 2,
+      "comment": "Change another user's console password",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 2,
+      "comment": "Add an access key to an IAM user",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 2,
+      "comment": "Let an outside account assume a role",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.003",
+      "score": 2,
+      "comment": "Create an admin IAM user",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1537",
+      "score": 2,
+      "comment": "Grant an outside account a bucket",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555.006",
+      "score": 2,
+      "comment": "Read SSM SecureString parameters",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.007",
+      "score": 2,
+      "comment": "Open SSH to the internet in a security group",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685.002",
+      "score": 2,
+      "comment": "Remove VPC flow logs",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#d9534f",
+      "#f0ad4e",
+      "#5cb85c"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "missed",
+      "color": "#d9534f"
+    },
+    {
+      "label": "logged only",
+      "color": "#f0ad4e"
+    },
+    {
+      "label": "detected",
+      "color": "#5cb85c"
+    }
+  ],
+  "hideDisabled": false
+}
