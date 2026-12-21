@@ -47,7 +47,7 @@ a retest detected it at level 12.
 | aws_iam_admin_policy_attached | 100535 | high | AdministratorAccess attached to a user, role or group |
 | aws_iam_user_credentials_added | 100536 | high | CreateLoginProfile, UpdateLoginProfile, CreateAccessKey |
 | aws_iam_role_trust_policy_changed | 100537 | high | UpdateAssumeRolePolicy |
-| aws_ec2_security_group_open_to_internet | 100538 | medium | AuthorizeSecurityGroupIngress for 0.0.0.0/0 |
+| aws_ec2_security_group_open_to_internet | 100538 | medium | AuthorizeSecurityGroupIngress for 0.0.0.0/0 or ::/0 |
 | aws_s3_bucket_policy_changed | 100539 | medium | PutBucketPolicy |
 | aws_secret_value_read | 100540 | informational | GetSecretValue, GetParameter(s), GetParametersByPath |
 | aws_secret_read_burst | 100541 | high | 5+ of those by one identity in 5 minutes |
@@ -63,8 +63,18 @@ was run over the 725 CloudTrail alerts Wazuh stored in the 30 days before
 2026-12-21 (a small matcher for these field and list selections; the Sigma
 backends have no Wazuh target):
 
-- Every rule matched its technique's Stratus events, in round two and, where
-  Wazuh had stored them, round one.
+- Every rule matched the attack events of its technique (Stratus's own calls,
+  not its Terraform setup), in round two and, where Wazuh had stored them,
+  round one. The attack events no rule matched are Stratus undoing its own
+  changes (`DeleteUser`, `DetachUserPolicy`, `DeleteBucketPolicy` and so on).
+- The first version of the security-group rule failed that check, and the
+  first replay didn't notice because it counted setup and attack together.
+  Stratus's Terraform opens 443 through `ipPermissions`, but the attack opens
+  SSH in the API's flat form, with `cidrIp` directly under
+  `requestParameters`. The rule only looked in `ipPermissions`, so it caught
+  the setup and missed the attack. It now checks both forms, and IPv6
+  (`ipv6Ranges` … `::/0`). Wazuh rule 100538 matches the text anywhere in the
+  event, so it caught both all along.
 - The 259 alerts from other activity matched none of them: the Dec 18
   Prowler and ScoutSuite scans, the CloudFormation deploy and the hand clean-up
   after them (an old IAM user, its key and MFA device deleted, default
@@ -85,8 +95,9 @@ backends have no Wazuh target):
 - The 30-day noise check covers what Wazuh stored. Before 2026-12-21 that was
   only event names on Wazuh's list, so writes outside it from earlier days
   weren't there to test.
-- IPv6 `::/0` ingress and rules added through prefix lists aren't caught by
-  the security-group rule (nor by Wazuh rule 100538).
+- Ingress added through a prefix list (`prefixListIds`) isn't caught by the
+  security-group rule: the list's contents aren't in the event. IPv6 `::/0`
+  is caught since homelab-iac pull request #44.
 - `AttachRolePolicy` for AdministratorAccess will also fire when IAM Identity
   Center provisions a permission set's role; none happened in the window.
 - Read-only events (`readOnly` true) other than secret reads aren't
@@ -95,6 +106,6 @@ backends have no Wazuh target):
 
 ## Fix
 
-Rules 100530–100543 in homelab-iac pull request #43, applied 2026-12-21. The
-next AWS round should add IPv6 ingress and a role-assumption test from another
-account.
+Rules 100530–100543 in homelab-iac pull request #43, applied 2026-12-21;
+IPv6 ingress added to 100538 in #44. The next AWS round should add an IPv6
+ingress test and a role-assumption test from another account.
