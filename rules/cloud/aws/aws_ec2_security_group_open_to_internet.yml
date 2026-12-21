@@ -2,8 +2,9 @@ title: Security group ingress opened to the whole internet
 id: 88a980e4-9c08-4b3f-87ed-5d1972d4c63a
 status: experimental
 description: >-
-  An ingress rule added for 0.0.0.0/0. Stratus Red Team opens SSH this way;
-  any port open to everyone counts.
+  An ingress rule added for 0.0.0.0/0 or ::/0, in either form the API
+  accepts. Stratus Red Team opens SSH this way; any port open to everyone
+  counts.
   Wazuh rule 100538 in homelab-iac does the same on the lab manager.
 references:
   - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
@@ -13,11 +14,16 @@ logsource:
   product: aws
   service: cloudtrail
 detection:
-  selection:
+  selection_event:
     eventSource: ec2.amazonaws.com
     eventName: AuthorizeSecurityGroupIngress
-    requestParameters.ipPermissions.items.ipRanges.items.cidrIp: '0.0.0.0/0'
-  condition: selection
+  # The API takes either the flat form (CidrIp, IPv4 only) or IpPermissions,
+  # which carries IPv4 and IPv6 ranges; CloudTrail records whichever was used.
+  selection_anywhere:
+    - requestParameters.cidrIp: '0.0.0.0/0'
+    - requestParameters.ipPermissions.items.ipRanges.items.cidrIp: '0.0.0.0/0'
+    - requestParameters.ipPermissions.items.ipv6Ranges.items.cidrIpv6: '::/0'
+  condition: selection_event and selection_anywhere
 falsepositives:
   - A load balancer or web server meant to be public
 level: medium
