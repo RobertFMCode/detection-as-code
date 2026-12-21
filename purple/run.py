@@ -355,6 +355,7 @@ def main():
     counts = write_reports(result, stem)
     log(f"{counts['detected']} detected, {counts['logged only']} logged only, {counts['missed']} missed"
         f" -> purple/results/{stem}.md")
+    subprocess.run([sys.executable, str(HERE / "coverage.py")], check=False)   # refresh coverage/
 
 
 if __name__ == "__main__":

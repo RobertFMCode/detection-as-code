@@ -9,3 +9,14 @@ jobs:
       - run: sigma plugin install loki
       - run: sigma check --fail-on-error --fail-on-issues rules/
       - run: sigma convert -t loki -p pipelines/lab.yml rules/
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      # Fails if coverage/ is stale, a rule has no ATT&CK tag, or a technique's latest
+      # purple-team verdict is worse than an earlier one.
+      - run: python3 purple/coverage.py --check
