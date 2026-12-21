@@ -1,0 +1,31 @@
+title: CloudTrail trail stopped, deleted or filtered
+id: b8a017b0-a2a5-4c74-9585-a04bdce7284a
+status: experimental
+description: >-
+  A trail stopped, deleted, changed, or its event or Insights selectors
+  rewritten. Any of these can blind the SIEM to what happens next in the
+  account; the lab's only trail is the one Wazuh reads.
+  Wazuh rule 100531 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - StopLogging
+      - DeleteTrail
+      - UpdateTrail
+      - PutEventSelectors
+      - PutInsightSelectors
+  condition: selection
+falsepositives:
+  - You changing the trail through CloudFormation (the lab's stack owns it)
+level: high
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002

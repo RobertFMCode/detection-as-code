@@ -1,0 +1,28 @@
+title: IAM user signed in to the console without MFA
+id: 90689ea9-3eda-4e0c-94b7-f3e23403dec7
+status: experimental
+description: >-
+  A successful console sign-in by an IAM user with no MFA: a password alone
+  opened the account.
+  Wazuh rule 100543 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    userIdentity.type: IAMUser
+    responseElements.ConsoleLogin: Success
+    additionalEventData.MFAUsed: 'No'
+  condition: selection
+falsepositives:
+  - None expected in the lab account
+level: high
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1078.004

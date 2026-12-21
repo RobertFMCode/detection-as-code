@@ -1,0 +1,26 @@
+title: IAM user created
+id: d4548094-314c-4392-a795-8775360b4916
+status: experimental
+description: >-
+  A new IAM user. The lab account has none: people sign in through IAM
+  Identity Center and the SIEM uses IAM Roles Anywhere, so any IAM user is new
+  and worth a look.
+  Wazuh rule 100534 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateUser
+  condition: selection
+falsepositives:
+  - None expected in the lab account
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.003

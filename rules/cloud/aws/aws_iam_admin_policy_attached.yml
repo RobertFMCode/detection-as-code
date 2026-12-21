@@ -1,0 +1,30 @@
+title: AdministratorAccess attached to a user, role or group
+id: aaae0685-ee9c-4bb2-9bc7-d5a01ec75dfd
+status: experimental
+description: >-
+  The AWS managed AdministratorAccess policy attached directly to an IAM user,
+  role or group: full control of the account handed to one identity.
+  Wazuh rule 100535 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName:
+      - AttachUserPolicy
+      - AttachRolePolicy
+      - AttachGroupPolicy
+    requestParameters.policyArn|endswith: '/AdministratorAccess'
+  condition: selection
+falsepositives:
+  - IAM Identity Center provisioning its own permission-set roles
+level: high
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098

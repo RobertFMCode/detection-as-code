@@ -59,7 +59,7 @@
       "techniqueID": "T1078.004",
       "score": 3,
       "enabled": true,
-      "comment": "Console sign-in without MFA: detected (2026-12-21-aws-round2-retest)"
+      "comment": "Console sign-in without MFA: detected (2026-12-21-aws-round2-retest); Sigma: Console sign-in by an IAM user, IAM user signed in to the console without MFA"
     },
     {
       "techniqueID": "T1082",
@@ -77,19 +77,19 @@
       "techniqueID": "T1098",
       "score": 3,
       "enabled": true,
-      "comment": "Change another user's console password: detected (2026-12-21-aws-round2)"
+      "comment": "Change another user's console password: detected (2026-12-21-aws-round2); Sigma: AdministratorAccess attached to a user, role or group"
     },
     {
       "techniqueID": "T1098.001",
       "score": 3,
       "enabled": true,
-      "comment": "2 tests, weakest: Give an IAM user a console password: detected (2026-12-21-aws-round2)"
+      "comment": "2 tests, weakest: Give an IAM user a console password: detected (2026-12-21-aws-round2); Sigma: Console password or access key added to an IAM user"
     },
     {
       "techniqueID": "T1098.003",
       "score": 3,
       "enabled": true,
-      "comment": "Let an outside account assume a role: detected (2026-12-21-aws-round2)"
+      "comment": "Let an outside account assume a role: detected (2026-12-21-aws-round2); Sigma: IAM role trust policy changed"
     },
     {
       "techniqueID": "T1098.004",
@@ -119,7 +119,7 @@
       "techniqueID": "T1136.003",
       "score": 3,
       "enabled": true,
-      "comment": "Create an admin IAM user: detected (2026-12-21-aws-round2)"
+      "comment": "Create an admin IAM user: detected (2026-12-21-aws-round2); Sigma: IAM user created"
     },
     {
       "techniqueID": "T1222.002",
@@ -131,7 +131,7 @@
       "techniqueID": "T1537",
       "score": 3,
       "enabled": true,
-      "comment": "Grant an outside account a bucket: detected (2026-12-21-aws-round2)"
+      "comment": "Grant an outside account a bucket: detected (2026-12-21-aws-round2); Sigma: S3 bucket policy changed"
     },
     {
       "techniqueID": "T1543.002",
@@ -149,13 +149,7 @@
       "techniqueID": "T1555.006",
       "score": 3,
       "enabled": true,
-      "comment": "2 tests, weakest: Read Secrets Manager secrets: detected (2026-12-21-aws-round2)"
-    },
-    {
-      "techniqueID": "T1562.007",
-      "score": 3,
-      "enabled": true,
-      "comment": "Open SSH to the internet in a security group: detected (2026-12-21-aws-round2)"
+      "comment": "2 tests, weakest: Read Secrets Manager secrets: detected (2026-12-21-aws-round2); Sigma: Burst of secret reads by one AWS identity, Secrets Manager secret or SSM parameter read"
     },
     {
       "techniqueID": "T1685",
@@ -167,7 +161,7 @@
       "techniqueID": "T1685.002",
       "score": 3,
       "enabled": true,
-      "comment": "5 tests, weakest: Stop a CloudTrail trail: detected (2026-12-21-aws-round2)"
+      "comment": "5 tests, weakest: Stop a CloudTrail trail: detected (2026-12-21-aws-round2); Sigma: CloudTrail trail stopped, deleted or filtered, S3 bucket lifecycle rule set, VPC flow logs or a CloudWatch log group deleted"
     },
     {
       "techniqueID": "T1685.006",
@@ -180,6 +174,12 @@
       "score": 3,
       "enabled": true,
       "comment": "Turn off the host firewall: detected (2026-12-20-round3)"
+    },
+    {
+      "techniqueID": "T1686.001",
+      "score": 3,
+      "enabled": true,
+      "comment": "Open SSH to the internet in a security group: detected (2026-12-21-aws-round2); Sigma: Security group ingress opened to the whole internet"
     }
   ],
   "gradient": {

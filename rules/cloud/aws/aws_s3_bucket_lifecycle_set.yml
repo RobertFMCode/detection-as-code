@@ -1,0 +1,26 @@
+title: S3 bucket lifecycle rule set
+id: c99c92ad-80d8-4b25-9367-b8e53ef73352
+status: experimental
+description: >-
+  A lifecycle configuration put on a bucket. On the trail's bucket, a rule
+  that expires objects after a day deletes the evidence quietly, which is how
+  Stratus Red Team's cloudtrail-lifecycle-rule technique works.
+  Wazuh rule 100533 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: PutBucketLifecycle
+  condition: selection
+falsepositives:
+  - Setting up retention on a bucket on purpose
+level: medium
+tags:
+  - attack.defense-impairment
+  - attack.t1685.002

@@ -1,0 +1,26 @@
+title: S3 bucket policy changed
+id: 2c286a6f-cc68-45ba-8966-c9dc739d0120
+status: experimental
+description: >-
+  A bucket policy put on a bucket. Granting another account read access is a
+  quiet way to copy data out, and a changed policy on the trail's bucket can
+  break log delivery.
+  Wazuh rule 100539 in homelab-iac does the same on the lab manager.
+references:
+  - https://github.com/RobertFMCode/detection-as-code/blob/main/docs/aws-cloudtrail.md
+author: RobertFMCode
+date: 2026-12-21
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: PutBucketPolicy
+  condition: selection
+falsepositives:
+  - CloudFormation updating the trail bucket's own policy
+level: medium
+tags:
+  - attack.exfiltration
+  - attack.t1537

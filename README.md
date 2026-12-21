@@ -3,12 +3,15 @@
 > **Public copy.** This is a sanitized copy of a private working repository from my home lab. Addresses use documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), internal names use `lab.example.com`, and host names are generic. Secrets were never in the repository. Write-up: [rfmcybersecure.com/detection-as-code](https://rfmcybersecure.com/detection-as-code.html).
 
 Sigma rules for the homelab, mapped to MITRE ATT&CK and checked in CI.
-They run against the lab's Loki, where Grafana Alloy ships each host's
-systemd journal and the Suricata, Zeek and OpenCanary logs.
+The Linux rules run against the lab's Loki, where Grafana Alloy ships each
+host's systemd journal and the Suricata, Zeek and OpenCanary logs. The AWS
+rules describe CloudTrail detections that run as Wazuh rules on the lab's
+manager.
 
 ## Layout
 
-- `rules/linux/`, `rules/network/`: Sigma rules, one file each.
+- `rules/linux/`, `rules/cloud/aws/`: Sigma rules, one file each. Each AWS
+  rule names the Wazuh rule that runs it.
 - `pipelines/lab.yml`: maps each rule's log source to the lab's Loki labels,
   and parses the client address out of sshd lines as `src_ip`.
 - `docs/`: one write-up per attack (Objective · Attack steps · Evidence ·
@@ -27,7 +30,7 @@ systemd journal and the Suricata, Zeek and OpenCanary logs.
 ```bash
 pipx install sigma-cli && sigma plugin install loki
 sigma check rules/
-sigma convert -t loki -p pipelines/lab.yml rules/
+sigma convert -t loki -p pipelines/lab.yml rules/linux/
 ```
 
 Paste a converted query into Grafana → Explore (Loki) to test it. A

@@ -50,7 +50,7 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1562.007",
+      "techniqueID": "T1686.001",
       "score": 2,
       "comment": "Open SSH to the internet in a security group",
       "enabled": true
